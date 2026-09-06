@@ -5,6 +5,7 @@ const api = axios.create({
     withCredentials: true,
 });
 
+
 export const dummyUser = {
     _id: "user-1",
     name: "Alex Rivera",

@@ -10,11 +10,13 @@ export function AppContextProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loadingUser,setLoadingUser] = useState(true); 
 
+//  Auth Actions
+
   useEffect(()=>{
     const checkSession = async () => {
       try {
         const { data } = await api.get("/api/auth/me")
-        setUser(data.user)
+        // setUser(data.user)
       } catch {
         setUser(null)
       } finally {
