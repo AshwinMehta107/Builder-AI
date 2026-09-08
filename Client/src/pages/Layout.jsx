@@ -19,10 +19,5 @@ export function GuestLayout(){
     if(loadingUser) return <Loading />
     if(user) return <Navigate to ="/" replace/>
 
-    return (
-        <>
-            <div>Layout</div>
-            <Outlet />
-        </>
-    )
+    return <Outlet />
 }
