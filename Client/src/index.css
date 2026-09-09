@@ -18,6 +18,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.home-background {
+  background: radial-gradient(circle at 76% 30%, rgba(116, 0, 36, .62), transparent 35%), radial-gradient(circle at 30% 89%, rgba(251, 11, 39, .95), transparent 42%), linear-gradient(132deg, #21000d 0%, #430014 42%, #97001e 73%, #ff6a00 100%);
+}
+
 /* Scrollbars */
 .hide-scrollbar::-webkit-scrollbar { display: none; }
 .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
