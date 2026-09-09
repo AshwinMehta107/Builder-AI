@@ -268,7 +268,9 @@ api.defaults.adapter = async (config) => {
     const getUser = () => {
         try {
             const saved = localStorage.getItem("mock_user");
-            return saved ? JSON.parse(saved) : null;
+            // Start in a ready-to-explore demo session so a fresh local run opens
+            // directly on the builder dashboard shown in the product preview.
+            return saved ? JSON.parse(saved) : { ...dummyUser, name: "John Doe" };
         } catch {
             return null;
         }
