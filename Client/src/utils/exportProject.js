@@ -47,7 +47,7 @@ export async function exportProjectZip(project) {
                 2,
             ),
         );
-
+        
         // Add vite.config.js configured for JSX parsing in both .js and .jsx files
         zip.file(
             "vite.config.js",
