@@ -157,8 +157,6 @@ style = {{
 
     </SandpackProvider>
 
-
-
 <p>SandpackErrorMonitor</p>
 
 <SandpackFileWatcher onLiverFilesChanges = {handleLiveFilesChanges}/>
