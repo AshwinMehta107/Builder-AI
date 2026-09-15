@@ -30,6 +30,8 @@ export function AppContextProvider({ children }) {
       .catch(() => setUser(null))
       .finally(() => setLoadingUser(false));
   }, []);
+
+  
   const login = async (email, password) => {
     const { data } = await api.post("/api/auth/login", { email, password });
     setUser(data.user);
