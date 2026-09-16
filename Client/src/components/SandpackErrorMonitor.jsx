@@ -1,29 +1,19 @@
-import React, { useEffect } from 'react'
+import { useEffect } from "react";
+import { useSandpack } from "@codesandbox/sandpack-react";
 
-const SandpackErrorMonitor = ({
-    onErrorChanged
-}) => {
-    const SandpackErrorMonitor = ({onErrorChanges}} => {
-     const {sandpack} = useSandpack()
-     const{error} = sandpack;
+export default function SandpackErrorMonitor({ onErrorChange }) {
+  const { sandpack } = useSandpack();
 
-     useEffect =(()=>{
-        if(error){
-            const msg = error.message || "";
-            const isNetworkError =
-            msg.includes("Failed to fetch") ||
-            msg.includes("col.csbops.io") ||
-            msg.includes("Err_CONNECTION_TIMED_OUT") ||
-            msg.includes("net::ERR");
+  useEffect(() => {
+    const message = sandpack.error?.message || "";
+    const isNetworkError =
+      message.includes("Failed to fetch") ||
+      message.includes("col.csbops.io") ||
+      message.includes("ERR_CONNECTION_TIMED_OUT") ||
+      message.includes("net::ERR");
 
-            if(isNetworkError){
-                onErrorChange(false);
-                return 
-            }
-        }
-         onErrorChange(true)
-     },[error,onErrorChange])
-     return null
+    onErrorChange(!isNetworkError);
+  }, [onErrorChange, sandpack.error]);
+
+  return null;
 }
-    
-export default SandpackErrorMonitor
