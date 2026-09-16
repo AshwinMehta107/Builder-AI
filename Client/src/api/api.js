@@ -243,6 +243,119 @@ body { font-family: 'Inter', sans-serif; background-color: #09090b; color: #fafa
     },
 ];
 
+const showcaseSites = {
+    saas: {
+        name: "SaaSify Landing Page", accent: "#635bff", glow: "#b9b5ff", mark: "S",
+        eyebrow: "AI OPERATIONS PLATFORM", headline: "Move your best work\ninto autopilot.",
+        copy: "SaaSify gives ambitious teams one calm, intelligent place to build workflows, measure momentum, and ship faster.",
+        cta: "Start building free", visual: "Your Monday,\nautomated.",
+        nav: ["Product", "Solutions", "Customers", "Pricing"],
+        stats: [["42%", "less busywork"], ["3.2x", "faster launches"], ["99.9%", "uptime SLA"]],
+        cards: [["Workflow studio", "Turn repeatable work into dependable systems."], ["Live intelligence", "See what is moving the business in real time."], ["Team-ready by default", "Permissions, audit trails, and handoffs included."]],
+    },
+    portfolio: {
+        name: "Personal Portfolio", accent: "#e4572e", glow: "#ffcfbf", mark: "AR",
+        eyebrow: "ALEX RIVERA — INDEPENDENT DESIGNER", headline: "Useful digital products\nwith a point of view.",
+        copy: "I help thoughtful teams turn complex ideas into clear, human interfaces that people genuinely enjoy using.",
+        cta: "View selected work", visual: "Designing for\nwhat matters.",
+        nav: ["Work", "About", "Notes", "Contact"],
+        stats: [["08", "years designing"], ["31", "shipped products"], ["12", "global teams"]],
+        cards: [["01 / Bramble", "A warmer financial home for modern families."], ["02 / Forma", "A flexible system for independent studios."], ["03 / Kin", "Better care coordination, one moment at a time."]],
+    },
+    blog: {
+        name: "Field Notes Journal", accent: "#18794e", glow: "#b9efd2", mark: "FN",
+        eyebrow: "FIELD NOTES — VOL. 24", headline: "Ideas for a more\nconsidered internet.",
+        copy: "Essays, conversations, and small observations about design, work, culture, and the tools shaping our days.",
+        cta: "Read the latest issue", visual: "Slow thoughts\nfor fast times.",
+        nav: ["Essays", "Conversations", "Archive", "About"],
+        stats: [["124", "published essays"], ["28k", "curious readers"], ["Every", "Sunday morning"]],
+        cards: [["The generosity of a blank page", "On making room for better questions."], ["What good tools leave behind", "A conversation with Mira Chen."], ["Keeping a small internet", "Notes from a quieter corner of the web."]],
+    },
+    education: {
+        name: "Northstar Academy", accent: "#2563eb", glow: "#bfdbfe", mark: "N",
+        eyebrow: "NORTHSTAR ACADEMY", headline: "Learn skills that\nchange your trajectory.",
+        copy: "Practical, mentor-led programs for people ready to do more meaningful work in design, technology, and business.",
+        cta: "Explore programs", visual: "A clearer path\nforward.",
+        nav: ["Programs", "How it works", "Mentors", "Stories"],
+        stats: [["94%", "career progress"], ["1:8", "mentor ratio"], ["16k", "alumni worldwide"]],
+        cards: [["Product design", "Build a portfolio of work that opens doors."], ["Data & AI", "Learn to make confident decisions with data."], ["Leadership", "Grow the habits of an exceptional manager."]],
+    },
+};
+
+function createShowcaseFiles(site) {
+    return {
+        "/App.js": `import React from 'react';
+import './styles.css';
+
+const site = ${JSON.stringify(site)};
+
+export default function App() {
+  return (
+    <div className='site' style={{ '--accent': site.accent, '--glow': site.glow }}>
+      <header className='nav shell'>
+        <a className='brand' href='#top'><span>{site.mark}</span>{site.name}</a>
+        <nav>{site.nav.map((item) => <a href={'#' + item.toLowerCase().replaceAll(' ', '-') } key={item}>{item}</a>)}</nav>
+        <button className='nav-button'>Let’s talk <b>↗</b></button>
+      </header>
+      <main id='top'>
+        <section className='hero shell'>
+          <div className='hero-copy'>
+            <p className='eyebrow'><i /> {site.eyebrow}</p>
+            <h1>{site.headline.split('\\n').map((line, i) => <React.Fragment key={line}>{line}{i === 0 && <br />}</React.Fragment>)}</h1>
+            <p className='lede'>{site.copy}</p>
+            <div className='actions'><button className='primary'>{site.cta} <b>→</b></button><a href='#stories'>See what’s possible <span>↓</span></a></div>
+          </div>
+          <aside className='feature-card'>
+            <div className='card-top'><span className='pulse' /> <span>LIVE / 01</span><button>•••</button></div>
+            <div className='orbit orbit-one' /><div className='orbit orbit-two' />
+            <p className='feature-number'>01</p><h2>{site.visual.split('\\n').map((line) => <React.Fragment key={line}>{line}<br /></React.Fragment>)}</h2>
+            <div className='feature-footer'><span>Explore the story</span><b>↗</b></div>
+          </aside>
+        </section>
+        <section className='stats shell'>{site.stats.map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</section>
+        <section className='stories shell' id='stories'>
+          <div className='section-heading'><p className='eyebrow'><i /> SELECTED HIGHLIGHTS</p><h2>Made for momentum,<br />not more noise.</h2><a href='#all'>View all <b>→</b></a></div>
+          <div className='story-grid'>{site.cards.map(([title, text], index) => <article key={title}><div className={'art art-' + index}><span>0{index + 1}</span><div /></div><p className='category'>{site.nav[index] || 'Featured'}</p><h3>{title}</h3><p>{text}</p><a href='#read'>Read more <b>↗</b></a></article>)}</div>
+        </section>
+        <section className='closing shell'><p className='eyebrow'><i /> READY WHEN YOU ARE</p><h2>Make your next move<br /><em>your best one.</em></h2><button className='primary'>Get started today <b>→</b></button></section>
+      </main>
+      <footer className='shell'><a className='brand' href='#top'><span>{site.mark}</span>{site.name}</a><p>© 2026. Built with intention.</p><a href='#top'>Back to top ↑</a></footer>
+    </div>
+  );
+}`,
+        "/styles.css": `@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f7f3;color:#171817;font-family:Manrope,Arial,sans-serif}.site{min-height:100vh;overflow:hidden}.shell{max-width:1180px;margin:auto;padding-left:30px;padding-right:30px}.nav{height:92px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center;color:#171817;font-size:14px;font-weight:800;letter-spacing:-.5px;text-decoration:none}.brand span{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:var(--accent);color:white;font-size:10px;letter-spacing:-1px}.nav nav{display:flex;gap:28px}.nav nav a,.nav-button{color:#555750;text-decoration:none;font-size:12px;font-weight:600;background:none;border:0}.nav-button{border:1px solid #d8d8d1;border-radius:99px;padding:10px 15px;cursor:pointer}.nav-button b{margin-left:4px}.hero{display:grid;grid-template-columns:1.12fr .88fr;gap:70px;padding-top:74px;padding-bottom:86px;align-items:center}.eyebrow{font:500 10px 'DM Mono',monospace;letter-spacing:1.1px;color:#71736b;margin:0 0 22px}.eyebrow i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px}.hero h1,.closing h2{font-size:clamp(47px,5.3vw,76px);line-height:1.02;letter-spacing:-4px;margin:0;font-weight:800}.lede{max-width:480px;color:#656860;font-size:16px;line-height:1.7;margin:27px 0 30px}.actions{display:flex;gap:25px;align-items:center}.primary{border:0;border-radius:5px;background:var(--accent);color:#fff;padding:14px 18px;font:700 12px Manrope;cursor:pointer;box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 25%,transparent)}.primary b{font-size:16px;margin-left:13px}.actions a{font-size:12px;color:#242621;font-weight:700;text-decoration:none}.actions a span{margin-left:8px}.feature-card{position:relative;min-height:450px;border-radius:9px;background:#20221f;color:#fff;overflow:hidden;padding:20px;box-shadow:18px 22px 0 var(--glow)}.card-top,.feature-footer{position:relative;z-index:2;display:flex;align-items:center;gap:8px;font:10px 'DM Mono',monospace;letter-spacing:1px}.card-top button{margin-left:auto;color:#fff;background:transparent;border:0}.pulse{width:7px;height:7px;border-radius:50%;background:#c9ff64;box-shadow:0 0 0 5px #c9ff642b}.orbit{position:absolute;border:1px solid #ffffff33;border-radius:50%;width:440px;height:440px;right:-95px;bottom:-150px}.orbit-two{width:290px;height:290px;right:-25px;bottom:-70px;border-color:var(--glow)}.feature-number{position:absolute;right:24px;top:68px;color:#ffffff3b;font:100px/1 'DM Mono',monospace;margin:0}.feature-card h2{position:relative;z-index:2;margin:190px 0 0;font:600 42px/1.05 'Playfair Display',serif;letter-spacing:-1.5px}.feature-footer{position:absolute;bottom:20px;left:20px;right:20px;border-top:1px solid #ffffff44;padding-top:15px}.feature-footer b{margin-left:auto;font-size:18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #dbdcd5;border-bottom:1px solid #dbdcd5}.stats div{padding:28px 0;border-right:1px solid #dbdcd5;display:flex;gap:10px;align-items:baseline}.stats div:last-child{border:0;padding-left:22px}.stats strong{font-size:29px;letter-spacing:-1.5px}.stats span{font-size:11px;color:#777970}.stories{padding-top:115px;padding-bottom:110px}.section-heading{position:relative}.section-heading h2{font-size:42px;letter-spacing:-2px;line-height:1.08;margin:0 0 47px}.section-heading>a{position:absolute;right:0;bottom:50px;color:#171817;text-decoration:none;font-size:12px;font-weight:800}.section-heading>a b{margin-left:9px}.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.art{height:250px;border-radius:6px;position:relative;overflow:hidden;background:var(--glow)}.art span{position:absolute;right:16px;top:13px;font:11px 'DM Mono';color:#232522}.art div{position:absolute;width:220px;height:220px;border:24px solid var(--accent);border-radius:50%;left:50%;top:52%;transform:translate(-50%,-50%)}.art-1{background:#222420}.art-1 div{width:145px;height:310px;border-radius:80px;border-color:#edece4;transform:translate(-50%,-43%) rotate(28deg)}.art-2{background:#deded5}.art-2 div{width:300px;height:150px;border-radius:50%;border-color:var(--accent);transform:translate(-35%,-28%)}.category{font:500 10px 'DM Mono';letter-spacing:1px;color:var(--accent);margin:20px 0 9px;text-transform:uppercase}.story-grid h3{font-size:18px;line-height:1.25;letter-spacing:-.7px;margin:0 0 8px}.story-grid>article>p:not(.category){font-size:12px;line-height:1.6;color:#6d6f68;margin:0 0 16px}.story-grid a{font-size:11px;color:#171817;text-decoration:none;font-weight:800}.story-grid a b{margin-left:7px}.closing{margin-bottom:70px;padding-top:86px;padding-bottom:85px;text-align:center;background:#e6e6df;border-radius:8px}.closing h2{font-size:54px;margin-bottom:27px}.closing em{font-family:'Playfair Display';font-weight:600}.closing .primary{background:#222420}footer{border-top:1px solid #dbdcd5;padding-top:28px!important;padding-bottom:34px!important;display:flex;align-items:center}footer p{margin:auto;color:#777970;font-size:10px}footer>a:last-child{font-size:11px;color:#171817;text-decoration:none;font-weight:700}@media(max-width:720px){.shell{padding-left:20px;padding-right:20px}.nav{height:70px}.nav nav{display:none}.nav-button{padding:8px 10px}.hero{grid-template-columns:1fr;padding-top:50px;gap:45px}.hero h1{letter-spacing:-2.5px}.feature-card{min-height:360px}.feature-card h2{margin-top:135px}.stats strong{font-size:21px}.stats div{display:block;padding:18px 10px 18px 0}.stats span{display:block}.stories{padding-top:75px}.section-heading h2{font-size:34px}.section-heading>a{display:none}.story-grid{grid-template-columns:1fr;gap:40px}.art{height:210px}.closing{margin:0 20px 50px;padding:55px 15px}.closing h2{font-size:39px;letter-spacing:-2px}footer{flex-wrap:wrap;gap:15px}footer p{margin-left:0;order:3;width:100%}}`,
+    };
+}
+
+function createShowcaseProject(id, site, ageInDays) {
+    return {
+        _id: id,
+        designVersion: 2,
+        name: site.name,
+        description: site.copy,
+        version: 1,
+        status: "completed",
+        published: false,
+        createdAt: new Date(Date.now() - 86400000 * ageInDays).toISOString(),
+        updatedAt: new Date(Date.now() - 3600000 * ageInDays).toISOString(),
+        messages: [{ role: "assistant", content: `Created a premium ${site.name} experience.`, timestamp: new Date().toISOString() }],
+        files: createShowcaseFiles(site),
+    };
+}
+
+// Make the dashboard examples reflect the quality of websites the builder can produce.
+initialProjects.splice(0, initialProjects.length,
+    createShowcaseProject("proj-1", showcaseSites.saas, 2),
+    createShowcaseProject("proj-2", showcaseSites.portfolio, 5),
+    createShowcaseProject("proj-3", showcaseSites.blog, 8),
+    createShowcaseProject("proj-4", showcaseSites.education, 11),
+);
+
+const showcaseProjectById = Object.fromEntries(
+    initialProjects.map((project) => [project._id, project]),
+);
+
 // Setup Mock API adapter on Axios
 api.defaults.adapter = async (config) => {
     // Simulate natural 150ms network latency
@@ -255,7 +368,24 @@ api.defaults.adapter = async (config) => {
     const getProjects = () => {
         try {
             const saved = localStorage.getItem("mock_projects");
-            return saved ? JSON.parse(saved) : initialProjects;
+            if (!saved) return initialProjects;
+
+            const projects = JSON.parse(saved);
+            const legacyDescriptions = {
+                "proj-1": "A modern SaaS landing page with dark mode accents, hero section, bento grid features, pricing table, and testimonials.",
+                "proj-2": "Minimalist personal portfolio website for designers and developers.",
+            };
+            const upgraded = projects.map((project) =>
+                legacyDescriptions[project._id] === project.description
+                    ? showcaseProjectById[project._id]
+                    : project,
+            );
+            for (const project of initialProjects.slice(2)) {
+                if (!upgraded.some((savedProject) => savedProject._id === project._id)) {
+                    upgraded.push(project);
+                }
+            }
+            return upgraded;
         } catch {
             return initialProjects;
         }
