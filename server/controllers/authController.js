@@ -5,7 +5,7 @@ const JWT_SECRET = process.env.JWT_SECRET || "fallback_secret"
 
 // Helper to set cookies 
 
-const setSessionCookie = (req,payload) => {
+const setSessionCookie = (res, payload) => {
     const token = jwt.sign(payload,JWT_SECRET,{expiresIn:"30d"})
     res.cookie("token",token,{
         httpOnly: true,
@@ -21,6 +21,7 @@ export async function  register(req,res){
 
     if(!name || !email || !password){
         res.status(400).json({error:"Name,email,and password are required"})
+        return;
     }
 
     const trimmedEmail =  email.toLowerCase().trim();
@@ -32,12 +33,11 @@ export async function  register(req,res){
 
     const user = await User.create({
         name,
-        email:trimmedEmail
+        email:trimmedEmail,
         password
     })
 
-
-    setSessionCookie(res,{userId: user._id,toString(),email:user.email})
+    setSessionCookie(res,{userId: user._id.toString(),email:user.email})
 
     res.status(201).json({
         user:{
@@ -46,18 +46,18 @@ export async function  register(req,res){
             email:user.email
         }
     })
-
 }
 
 export async function  login(req,res){
      const { email , password} = req.body;
 
     if( !email || !password){
-        res.status(400).json({error:"Name,email,and password are required"})
+        res.status(400).json({error:"Email and password are required"})
+        return;
     }
-  
+
     const user = await User.findOne({email:email.toLowerCase().trim()})
-    if(user){
+    if(!user){
         res.status(401).json({error:"Invalid email or password"})
         return;
     }
@@ -71,21 +71,21 @@ export async function  login(req,res){
     setSessionCookie(res,{userId: user._id.toString(),email: user.email})
 
 
-    res.status(201).json({
+    res.status(200).json({
         user:{
             _id:user._id,
             name:user.name,
             email:user.email
         }
     })
- 
+
 }
 
 
 export async function  logout(_req,res){
-   res.cookie("token", " ",{
+   res.cookie("token", "",{
     httpOnly : true,
-    secure:Process.env.NODE_ENV === "production",
+    secure:process.env.NODE_ENV === "production",
     sameSite : "lax",
     maxAge : 0,
     path:"/",
@@ -96,6 +96,14 @@ res.json({success:true})
 export async function  me(req,res){
  if(!req.user){
     res.status(401).json({error:"Not authenticated"})
+    return;
  }
+
+ const user = await User.findById(req.user.userId).select("-password");
+ if(!user){
+    res.status(404).json({error:"User not found"});
+    return;
+ }
+ res.json({user})
 }
 
