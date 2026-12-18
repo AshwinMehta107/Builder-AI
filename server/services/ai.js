@@ -18,6 +18,27 @@ const openrouter = createOpenAI({
 
 const model = openrouter(MODEL);
 
+function createStarterProject(prompt) {
+    const title = (prompt || "My Website")
+        .replace(/[<>]/g, "")
+        .trim()
+        .slice(0, 70) || "My Website";
+    const safeTitle = JSON.stringify(title);
+
+    return {
+        description: title,
+        usedFallback: true,
+        files: {
+            "/App.js": `import React from "react";\nimport "./styles.css";\n\nconst siteTitle = ${safeTitle};\n\nexport default function App() {\n  return (\n    <main>\n      <nav className="nav"><strong>{siteTitle}</strong><a href="#contact">Get started</a></nav>\n      <section className="hero">\n        <p className="eyebrow">BUILT FOR YOU</p>\n        <h1>{siteTitle}</h1>\n        <p className="lead">A polished starter website is ready. Customize it with the project chat when AI is available.</p>\n        <a className="button" href="#contact">Let’s work together</a>\n      </section>\n      <section className="cards">\n        {["Clear strategy", "Thoughtful design", "Ready to launch"].map((item, index) => <article key={item}><span>0{index + 1}</span><h2>{item}</h2><p>Everything you need to turn an idea into a confident online presence.</p></article>)}\n      </section>\n      <footer id="contact">© {new Date().getFullYear()} {siteTitle}</footer>\n    </main>\n  );\n}\n`,
+            "/styles.css": `@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap');\n\n* { box-sizing: border-box; }\nbody { margin: 0; background: #101828; color: #f8fafc; font-family: 'DM Sans', sans-serif; }\nmain { min-height: 100vh; background: radial-gradient(circle at 80% 10%, #2c5b80, transparent 33%), #101828; }\n.nav { display: flex; justify-content: space-between; align-items: center; max-width: 1120px; margin: auto; padding: 24px; }\na { color: inherit; text-decoration: none; }\n.nav a { border: 1px solid #93c5fd; border-radius: 99px; padding: 10px 16px; }\n.hero { max-width: 860px; margin: 0 auto; padding: 120px 24px 90px; text-align: center; }\n.eyebrow { color: #93c5fd; letter-spacing: .16em; font-size: .75rem; font-weight: 700; }\nh1 { font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 9vw, 7rem); line-height: .96; margin: 18px 0; }\n.lead { color: #cbd5e1; font-size: 1.2rem; line-height: 1.7; max-width: 620px; margin: 0 auto 32px; }\n.button { display: inline-block; background: #fbbf24; color: #172033; font-weight: 700; padding: 14px 22px; border-radius: 99px; }\n.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1120px; margin: auto; padding: 0 24px 100px; }\narticle { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.13); border-radius: 18px; padding: 28px; }\narticle span { color: #fbbf24; font-weight: 700; }\narticle h2 { margin-bottom: 8px; }\narticle p, footer { color: #cbd5e1; line-height: 1.6; }\nfooter { text-align: center; border-top: 1px solid rgba(255,255,255,.12); padding: 28px; }\n@media (max-width: 700px) { .cards { grid-template-columns: 1fr; } .hero { padding-top: 80px; } }\n`,
+        },
+    };
+}
+
+function isProviderUnavailable(error) {
+    return /rate limit|statusCode: 429|api.?key|quota|no provider serves this model|no longer available|model.*not found/i.test(String(error?.message || error));
+}
+
 // Generate a single file's code
 async function generateSingleFile(file, allFiles, prompt, alreadyGeneratedFiles){
      const system = buildFileCodeSystem(allFiles, alreadyGeneratedFiles);
@@ -56,13 +77,31 @@ async function generateSingleFile(file, allFiles, prompt, alreadyGeneratedFiles)
 export async function generateProject(prompt, callbacks){
     // Phase 1: Plan
     console.log(`[AI] Phase 1: Planning file structure for: "${prompt.slice(0,80)}..."`);
-    const { object: plan } = await generateObject({
-        model,
-        schema: FilePlanSchema,
-        system: FILE_PLAN_SYSTEM,
-        prompt: `Plan a React website for: ${prompt}`,
-        maxRetries: 2,
-    });
+    let plan;
+    try {
+        ({ object: plan } = await generateObject({
+            model,
+            schema: FilePlanSchema,
+            system: FILE_PLAN_SYSTEM,
+            prompt: `Plan a React website for: ${prompt}`,
+            maxRetries: 2,
+        }));
+    } catch (error) {
+        if (!isProviderUnavailable(error)) throw error;
+
+        console.warn("[AI] Provider unavailable; creating a local starter project.");
+        const starter = createStarterProject(prompt);
+        const starterPlan = {
+            projectName: starter.description,
+            files: Object.keys(starter.files).map((path) => ({ path, description: "Starter website file" })),
+        };
+        await callbacks?.onPlan?.(starterPlan);
+        for (const [path, code] of Object.entries(starter.files)) {
+            await callbacks?.onFileStart?.(path);
+            await callbacks?.onFileComplete?.(path, code);
+        }
+        return starter;
+    }
 
     if(!plan.files.find((f)=> f.path === "/App.js")){
         plan.files.unshift({
@@ -91,6 +130,7 @@ export async function generateProject(prompt, callbacks){
 
     const files = {};
     let pendingFiles = plan.files.map((f)=>({...f}));
+    let lastFailures = [];
 
     const maxRetryRounds = 2;
 
@@ -125,6 +165,7 @@ export async function generateProject(prompt, callbacks){
         )
 
          const failedFiles = [];
+         lastFailures = [];
          for (const entry of results) {
             if (entry.success) {
                 const { path, code } = entry.result;
@@ -132,6 +173,7 @@ export async function generateProject(prompt, callbacks){
             }else{
                 console.warn(`[AI] File ${entry.file.path} failed in round ${round}: ${entry.error?.message || entry.error}`);
                 failedFiles.push(entry.file)
+                lastFailures.push(entry);
             }
          }
          pendingFiles = failedFiles;
@@ -141,7 +183,23 @@ export async function generateProject(prompt, callbacks){
         const failedPaths = pendingFiles.map((f)=>f.path).join(", ");
         console.error(`[AI] Failed to generate ${pendingFiles.length} files after all retry rounds: ${failedPaths}`);
 
-        if (pendingFiles.some((f) => f.path === "/App.js")){
+        // A plan can succeed just before the provider quota is exhausted. In that
+        // case every file request fails and there is no application entry point,
+        // which previously marked the whole project as failed. Return a usable
+        // local project instead of leaving the frontend with no result.
+        if (!files["/App.js"] && lastFailures.some((entry) => isProviderUnavailable(entry.error))) {
+            console.warn("[AI] Provider became unavailable during file generation; using a local starter project.");
+            const starter = createStarterProject(prompt);
+            for (const [path, code] of Object.entries(starter.files)) {
+                await callbacks?.onFileStart?.(path);
+                await callbacks?.onFileComplete?.(path, code);
+            }
+            return starter;
+        }
+
+        // Write a placeholder for every file that still failed, so the project
+        // is still viewable instead of collapsing entirely.
+        for (const file of pendingFiles) {
             const ext = file.path.split(".").pop()?.toLowerCase();
 
             if(ext === "css"){

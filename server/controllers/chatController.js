@@ -36,7 +36,7 @@ export async function chat(req,res){
 
 
     // Set status to revising and save user prompt immediately
-    project.status = "revising",
+    project.status = "revising";
     project.messages.push({role:"user", content:prompt, timestamp:new Date()});
     await project.save();
     try{
@@ -47,8 +47,8 @@ export async function chat(req,res){
         //Includes All file contents so the AI can do do accurate search/ replace.
 
         const relevantFiles = {};
-        for (const [path,entry] of object.entries(project.files)){
-        relevantFiles[path]
+        for (const [path, entry] of Object.entries(project.files || {})) {
+          relevantFiles[path] = entry.content;
         }
 
 
@@ -60,12 +60,12 @@ const recentMessage = project.messages.slice(-4).map((m)=>({
 
 
 //Call AI with manifest + relavant files 
-  const result = await reviseProject( prompt ,manifest ,recentFiles , recentMessges)
+  const result = await reviseProject(prompt, manifest, relevantFiles, recentMessage);
 
-  console.log('[AI] Got ${result.operations.length} operation:${result.description}');
+  console.log(`[AI] Got ${result.operations.length} operation(s): ${result.description}`);
 
   //Apply operation to file map
-  const { files: updatedFiles, applied ,errors } = apply0perations(project.files, result.operations)
+  const { files: updatedFiles, applied, errors } = applyOperations(project.files, result.operations);
 
   if(errors.length > 0){
     console.warn('[Diff] errors applying operations:',errors);
@@ -76,8 +76,8 @@ const recentMessage = project.messages.slice(-4).map((m)=>({
   project.markModified("files");
   project.version += 1;
   project.status = "completed";
-  project.message.push ({role:"assistant",
-    content:result.description + (errors.length > 0? '\n\n some operation faled:${errors.join(", ")}':" "),
+  project.messages.push({role:"assistant",
+    content: result.description + (errors.length > 0 ? `\n\nSome operations failed: ${errors.join(", ")}` : ""),
   });
 
 
@@ -85,7 +85,7 @@ const recentMessage = project.messages.slice(-4).map((m)=>({
 
 //Return updated project 
 const filesObj = {};
-for (const[path,entry ] of object.entries(project.files)){
+for (const [path, entry] of Object.entries(project.files || {})) {
     filesObj[path] = entry.content;
 }
 res.json({
@@ -102,7 +102,7 @@ res.json({
 })
 
 }catch (err){
-       console.error('[AI Revision Error] ${err.message}');
+       console.error(`[AI Revision Error] ${err.message}`);
        project.status = "completed";
        await project.save();
        res.status(500).json({error:err.message || "Failed to process revision request"});

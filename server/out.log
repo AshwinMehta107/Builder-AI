@@ -1,0 +1,153 @@
+successfully connected to Mongodb.
+server is running at http://localhost:3000
+[Background AI] Starting generation for project 6aacfad4914b37e6057fde9e
+[AI] Phase 1: Planning file structure for: "E-commerce Website..."
+[Background AI] Plan created for project 6aacfad4914b37e6057fde9e. Planned 9 files.
+[AI] Phase 2: Generating 9 files in parallel (concurrency=6): /App.js, /styles.css, /components/Header.js, /components/Hero.js, /components/Features.js, /components/Products.js, /components/HowItWorks.js, /components/Testimonials.js, /components/Footer.js
+[Background AI] Starting file /App.js for project 6aacfad4914b37e6057fde9e
+[Background AI] Starting file /styles.css for project 6aacfad4914b37e6057fde9e
+[Background AI] Starting file /components/Header.js for project 6aacfad4914b37e6057fde9e
+[Background AI] Starting file /components/Hero.js for project 6aacfad4914b37e6057fde9e
+[Background AI] Starting file /components/Features.js for project 6aacfad4914b37e6057fde9e
+[Background AI] Starting file /components/Products.js for project 6aacfad4914b37e6057fde9e
+[AI] Creating file: /App.js...
+[AI] Creating file: /components/Features.js...
+[AI] Creating file: /styles.css...
+[AI] Creating file: /components/Header.js...
+[AI] Creating file: /components/Hero.js...
+[AI] Creating file: /components/Products.js...
+[AI] Created file: /App.js (657 chars)
+[Background AI] Finished file /App.js for project 6aacfad4914b37e6057fde9e
+[Background AI] Starting file /components/HowItWorks.js for project 6aacfad4914b37e6057fde9e
+[AI] Creating file: /components/HowItWorks.js...
+[AI] Created file: /components/Hero.js (3090 chars)
+[Background AI] Finished file /components/Hero.js for project 6aacfad4914b37e6057fde9e
+[Background AI] Starting file /components/Testimonials.js for project 6aacfad4914b37e6057fde9e
+[AI] Creating file: /components/Testimonials.js...
+[Background AI] Starting generation for project 6aacfb1b914b37e6057fdea0
+[AI] Phase 1: Planning file structure for: "A simple landing page for a coffee shop called Bean There..."
+[AI] Created file: /components/Header.js (2466 chars)
+[Background AI] Finished file /components/Header.js for project 6aacfad4914b37e6057fde9e
+[Background AI] Starting file /components/Footer.js for project 6aacfad4914b37e6057fde9e
+[AI] Creating file: /components/Footer.js...
+[Background AI] Starting generation for project 6aacfb25914b37e6057fdea1
+[AI] Phase 1: Planning file structure for: "E-commerce Website..."
+[Background AI] Plan created for project 6aacfb1b914b37e6057fdea0. Planned 9 files.
+[AI] Phase 2: Generating 9 files in parallel (concurrency=6): /App.js, /styles.css, /components/Header.js, /components/Hero.js, /components/Features.js, /components/Menu.js, /components/Testimonials.js, /components/CTA.js, /components/Footer.js
+[Background AI] Starting file /App.js for project 6aacfb1b914b37e6057fdea0
+[Background AI] Starting file /styles.css for project 6aacfb1b914b37e6057fdea0
+[Background AI] Starting file /components/Header.js for project 6aacfb1b914b37e6057fdea0
+[Background AI] Starting file /components/Hero.js for project 6aacfb1b914b37e6057fdea0
+[Background AI] Starting file /components/Features.js for project 6aacfb1b914b37e6057fdea0
+[Background AI] Starting file /components/Menu.js for project 6aacfb1b914b37e6057fdea0
+[AI] Creating file: /components/Header.js...
+[AI] Creating file: /styles.css...
+[AI] Creating file: /components/Hero.js...
+[AI] Creating file: /App.js...
+[AI] Creating file: /components/Menu.js...
+[AI] Creating file: /components/Features.js...
+[AI] Created file: /styles.css (1108 chars)
+[Background AI] Finished file /styles.css for project 6aacfb1b914b37e6057fdea0
+[Background AI] Starting file /components/Testimonials.js for project 6aacfb1b914b37e6057fdea0
+[AI] Creating file: /components/Testimonials.js...
+[Background AI] Plan created for project 6aacfb25914b37e6057fdea1. Planned 9 files.
+[AI] Phase 2: Generating 9 files in parallel (concurrency=6): /App.js, /styles.css, /components/Header.js, /components/Hero.js, /components/Features.js, /components/Pricing.js, /components/Testimonials.js, /components/CTA.js, /components/Footer.js
+[Background AI] Starting file /App.js for project 6aacfb25914b37e6057fdea1
+[Background AI] Starting file /styles.css for project 6aacfb25914b37e6057fdea1
+[Background AI] Starting file /components/Header.js for project 6aacfb25914b37e6057fdea1
+[Background AI] Starting file /components/Hero.js for project 6aacfb25914b37e6057fdea1
+[Background AI] Starting file /components/Features.js for project 6aacfb25914b37e6057fdea1
+[Background AI] Starting file /components/Pricing.js for project 6aacfb25914b37e6057fdea1
+[AI] Creating file: /styles.css...
+[AI] Creating file: /components/Features.js...
+[AI] Creating file: /App.js...
+[AI] Creating file: /components/Header.js...
+[AI] Creating file: /components/Hero.js...
+[AI] Creating file: /components/Pricing.js...
+[AI] Created file: /App.js (573 chars)
+[Background AI] Finished file /App.js for project 6aacfb1b914b37e6057fdea0
+[Background AI] Starting file /components/CTA.js for project 6aacfb1b914b37e6057fdea0
+[AI] Creating file: /components/CTA.js...
+[Background AI] Starting file /components/Testimonials.js for project 6aacfb25914b37e6057fdea1
+[AI] Creating file: /components/Testimonials.js...
+[Background AI] Starting file /components/CTA.js for project 6aacfb25914b37e6057fdea1
+[AI] Creating file: /components/CTA.js...
+[AI] Created file: /components/Hero.js (2579 chars)
+[Background AI] Finished file /components/Hero.js for project 6aacfb1b914b37e6057fdea0
+[Background AI] Starting file /components/Footer.js for project 6aacfb1b914b37e6057fdea0
+[AI] Creating file: /components/Footer.js...
+[Background AI] Starting file /components/Footer.js for project 6aacfb25914b37e6057fdea1
+[AI] Creating file: /components/Footer.js...
+[AI] Created file: /components/Hero.js (2289 chars)
+[Background AI] Finished file /components/Hero.js for project 6aacfb25914b37e6057fdea1
+[AI] Created file: /styles.css (1956 chars)
+[Background AI] Finished file /styles.css for project 6aacfb25914b37e6057fdea1
+[AI] Created file: /components/Header.js (2305 chars)
+[Background AI] Finished file /components/Header.js for project 6aacfb1b914b37e6057fdea0
+[AI] Created file: /components/Testimonials.js (4821 chars)
+[Background AI] Finished file /components/Testimonials.js for project 6aacfb1b914b37e6057fdea0
+[AI] Created file: /components/HowItWorks.js (3517 chars)
+[Background AI] Finished file /components/HowItWorks.js for project 6aacfad4914b37e6057fde9e
+[AI] Created file: /App.js (595 chars)
+[Background AI] Finished file /App.js for project 6aacfb25914b37e6057fdea1
+[AI] Created file: /components/Features.js (2344 chars)
+[Background AI] Finished file /components/Features.js for project 6aacfad4914b37e6057fde9e
+[AI] Created file: /components/Pricing.js (5561 chars)
+[Background AI] Finished file /components/Pricing.js for project 6aacfb25914b37e6057fdea1
+[AI] Created file: /components/CTA.js (2484 chars)
+[Background AI] Finished file /components/CTA.js for project 6aacfb1b914b37e6057fdea0
+[AI] Created file: /components/Features.js (1980 chars)
+[Background AI] Finished file /components/Features.js for project 6aacfb1b914b37e6057fdea0
+[AI] Created file: /components/Features.js (2317 chars)
+[Background AI] Finished file /components/Features.js for project 6aacfb25914b37e6057fdea1
+[AI] Retry round 1/2 for 4 failed files: /components/Header.js, /components/Testimonials.js, /components/CTA.js, /components/Footer.js
+[Background AI] Starting file /components/Header.js for project 6aacfb25914b37e6057fdea1
+[Background AI] Starting file /components/Testimonials.js for project 6aacfb25914b37e6057fdea1
+[Background AI] Starting file /components/CTA.js for project 6aacfb25914b37e6057fdea1
+[Background AI] Starting file /components/Footer.js for project 6aacfb25914b37e6057fdea1
+[AI] Creating file: /components/Header.js...
+[AI] Creating file: /components/Testimonials.js...
+[AI] Creating file: /components/Footer.js...
+[AI] Creating file: /components/CTA.js...
+[AI] Retry round 2/2 for 4 failed files: /components/Header.js, /components/Testimonials.js, /components/CTA.js, /components/Footer.js
+[Background AI] Starting file /components/Header.js for project 6aacfb25914b37e6057fdea1
+[Background AI] Starting file /components/Testimonials.js for project 6aacfb25914b37e6057fdea1
+[Background AI] Starting file /components/CTA.js for project 6aacfb25914b37e6057fdea1
+[Background AI] Starting file /components/Footer.js for project 6aacfb25914b37e6057fdea1
+[AI] Creating file: /components/Footer.js...
+[AI] Creating file: /components/Header.js...
+[AI] Creating file: /components/CTA.js...
+[AI] Creating file: /components/Testimonials.js...
+[Background AI] Successfully generated project 6aacfb25914b37e6057fdea1
+[AI] Created file: /components/Testimonials.js (4248 chars)
+[Background AI] Finished file /components/Testimonials.js for project 6aacfad4914b37e6057fde9e
+[Background AI] Starting generation for project 6aacfbf0914b37e6057fdea2
+[AI] Phase 1: Planning file structure for: "Resume Website..."
+[AI] Created file: /components/Menu.js (3288 chars)
+[Background AI] Finished file /components/Menu.js for project 6aacfb1b914b37e6057fdea0
+[AI] Retry round 1/2 for 1 failed files: /components/Footer.js
+[Background AI] Starting file /components/Footer.js for project 6aacfb1b914b37e6057fdea0
+[AI] Creating file: /components/Footer.js...
+[AI] Retry round 2/2 for 1 failed files: /components/Footer.js
+[Background AI] Starting file /components/Footer.js for project 6aacfb1b914b37e6057fdea0
+[AI] Creating file: /components/Footer.js...
+[Background AI] Successfully generated project 6aacfb1b914b37e6057fdea0
+[AI] Created file: /components/Products.js (2661 chars)
+[Background AI] Finished file /components/Products.js for project 6aacfad4914b37e6057fde9e
+[AI] Retry round 1/2 for 2 failed files: /styles.css, /components/Footer.js
+[Background AI] Starting file /styles.css for project 6aacfad4914b37e6057fde9e
+[Background AI] Starting file /components/Footer.js for project 6aacfad4914b37e6057fde9e
+[AI] Creating file: /styles.css...
+[AI] Creating file: /components/Footer.js...
+[AI] Retry round 2/2 for 2 failed files: /styles.css, /components/Footer.js
+[Background AI] Starting file /styles.css for project 6aacfad4914b37e6057fde9e
+[Background AI] Starting file /components/Footer.js for project 6aacfad4914b37e6057fde9e
+[AI] Creating file: /styles.css...
+[AI] Creating file: /components/Footer.js...
+[Background AI] Successfully generated project 6aacfad4914b37e6057fde9e
+[Background AI] Starting generation for project 6aacfd15914b37e6057fdea3
+[AI] Phase 1: Planning file structure for: "E-commerce Website..."
+[Background AI] Starting generation for project 6aacfdd1914b37e6057fdea4
+[AI] Phase 1: Planning file structure for: "Marketing Website..."
+[Background AI] Starting generation for project 6aacfde5914b37e6057fdea5
+[AI] Phase 1: Planning file structure for: "create a website for developer..."

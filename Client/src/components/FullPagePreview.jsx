@@ -16,13 +16,13 @@ function toSandpackFiles(files) {
   );
 }
 
-export default function FullPagePreview({ files }) {
+export default function FullPagePreview({ files, embedded = false }) {
   const [showErrorOverlay, setShowErrorOverlay] = useState(true);
   const sandpackFiles = useMemo(() => toSandpackFiles(files), [files]);
   const dependencies = useMemo(() => detectDependencies(files), [files]);
 
   return (
-    <main className="h-screen w-screen overflow-hidden bg-white">
+    <main className={`${embedded ? "h-full w-full" : "h-screen w-screen"} overflow-hidden bg-white`}>
       <SandpackProvider
         template="react"
         files={sandpackFiles}

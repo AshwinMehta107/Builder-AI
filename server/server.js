@@ -12,7 +12,26 @@ const app = express();
 
 await connectToDatabase()
 
-app.use(cors({origin: process.env.ORIGINS.split(","), credentials: true}))
+// Build the allowlist defensively: trim whitespace, drop trailing slashes and
+// any empty entries. A raw process.env.ORIGINS.split(",") leaves spaces and
+// slashes on each origin, so no request ever matches and CORS silently blocks
+// the response (the browser then surfaces it as a bare "Network Error").
+const allowedOrigins = (process.env.ORIGINS || "")
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+
+app.use(
+    cors({
+        origin(origin, callback) {
+            // Allow non-browser tools (curl, server-to-server) that send no Origin.
+            if (!origin) return callback(null, true);
+            if (allowedOrigins.includes(origin)) return callback(null, true);
+            return callback(new Error(`Origin ${origin} not allowed by CORS`));
+        },
+        credentials: true,
+    }),
+)
 app.use(cookieParser())
 app.use(express.json())
 
