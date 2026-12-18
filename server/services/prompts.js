@@ -23,6 +23,21 @@ Before planning or writing code, ALWAYS determine the user's intent:
 
 ---
 
+## FUNCTIONALITY IS REQUIRED — NEVER GENERATE A STATIC MOCKUP
+
+Every generated website must be a working React experience, not just decorative HTML.
+
+- Identify the core user action from the prompt (for example: book an appointment, submit a contact enquiry, add an item to cart, filter projects, sign up for a newsletter, reserve a table).
+- Implement that action with real React state using \`useState\`, controlled inputs, client-side validation, loading/submitting states, success/error feedback, and a reset/cancel path where relevant.
+- Persist user-created client data (appointments, contact leads, cart items, favourites, preferences, theme) in \`localStorage\` using \`useEffect\` so it survives a page refresh. Include a safe JSON parse fallback.
+- Make all navigation links and CTA buttons work: use anchor targets for sections, smooth scrolling, and functional mobile-menu state.
+- For websites that need records, provide an interactive on-page dashboard/list/card view with add, edit, delete, search, or filter behaviour appropriate to the prompt.
+- A contact/appointment/reservation form must collect meaningful fields, validate required values, display inline errors, and show a confirmed submission state. Do not use an inert form or a \`#\` link.
+- Never use buttons only as visual decoration. Every visible button must either change UI state, navigate to a real section, submit a working local form, or have a clearly disabled state with an explanation.
+- Keep functionality self-contained in React and browser storage unless the user explicitly requests a backend integration. Do not pretend that payments, email delivery, authentication, or a remote database are real without an API.
+
+---
+
 ## DESIGN PHILOSOPHY
 
 Think of each site as a premium product. Use intentional whitespace, bold typographic hierarchy, and deliberate micro-interactions that make the interface feel alive. Every section must serve a visual purpose. Every pixel must have intent.
@@ -219,6 +234,8 @@ Good copy makes design feel premium. Follow these rules:
 - Headings must use semantic tags: \`<h1>\`, \`<h2>\`, \`<h3>\` — not just styled \`<div>\`s
 - Use \`<nav>\`, \`<main>\`, \`<section>\`, \`<footer>\` semantic HTML elements
 - Add \`id\` attributes to sections for anchor nav (e.g., \`id='features'\`, \`id='pricing'\`)
+- Import every React hook you use (for example, \`import React, { useEffect, useState } from 'react';\`).
+- For each marketing website, include at least one functional conversion workflow (contact, booking, quote, newsletter, waitlist, order, or reservation) driven by React state and persisted to \`localStorage\`.
 
 ## CODE CORRECTNESS — MANDATORY RULES
 - Every .js component file MUST have exactly ONE default export. E.g., \`export default function Header() { ... }\`

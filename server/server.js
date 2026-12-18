@@ -5,12 +5,27 @@ import cookieParser from "cookie-parser";
 import { connectToDatabase } from "./config/db.js";
 import authRouter from "./routes/authRoutes.js";
 import projectRouter from "./routes/projectRoutes.js";
+import { Project } from "./models/Project.js";
 
 
 
 const app = express();
 
 await connectToDatabase()
+
+// Generation runs in this Node process. If it restarts, no background job is
+// left to finish an in-progress project; mark it clearly instead of keeping
+// the UI stuck on "Generating" forever.
+await Project.updateMany(
+    { status: { $in: ["pending", "generating", "revising"] } },
+    {
+        $set: {
+            status: "failed",
+            currentFile: null,
+            error: "Generation was interrupted by a server restart. Please create the project again.",
+        },
+    },
+);
 
 // Build the allowlist defensively: trim whitespace, drop trailing slashes and
 // any empty entries. A raw process.env.ORIGINS.split(",") leaves spaces and

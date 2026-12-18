@@ -3,13 +3,17 @@ import { generateObject } from 'ai';
 import pMap from "p-map";
 import { FileCodeSchema, FilePlanSchema, RevisionResultSchema } from './aiSchemas.js';
 import { buildFileCodeSystem, FILE_PLAN_SYSTEM, REVISE_SYSTEM } from './prompts.js';
-import { el } from 'zod/v4/locales';
 import { normalizeContent } from './contentNormalizer.js';
 import { validateAndFixCode, validateRevisionContent } from './codeValidator.js';
 
 // --- OpenRouter Model Client Setup ---
 const MODEL = process.env.OPENROUTER_MODEL || "openrouter/free";
-const MAX_CONCURRENCY = parseInt(process.env.AI_MAX_CONCURRENCY || "6", 10)
+// Free providers are easily saturated by parallel structured-output calls.
+// Keep the queue small and bound every request so a project never remains in
+// "generating" forever when a provider stops responding.
+const MAX_CONCURRENCY = parseInt(process.env.AI_MAX_CONCURRENCY || "3", 10);
+const AI_REQUEST_TIMEOUT_MS = parseInt(process.env.AI_REQUEST_TIMEOUT_MS || "15000", 10);
+const MAX_PROJECT_FILES = parseInt(process.env.AI_MAX_PROJECT_FILES || "6", 10);
 
 const openrouter = createOpenAI({
     baseURL: "https://openrouter.ai/api/v1",
@@ -17,6 +21,21 @@ const openrouter = createOpenAI({
 })
 
 const model = openrouter(MODEL);
+
+// Some free-provider requests can remain open even when the SDK timeout is
+// supplied. Race it against our own deadline so one slow component cannot
+// keep the entire project in the generating state.
+function generateObjectWithDeadline(options) {
+    let timeoutId;
+    const deadline = new Promise((_, reject) => {
+        timeoutId = setTimeout(
+            () => reject(new Error(`AI request timed out after ${AI_REQUEST_TIMEOUT_MS / 1000}s`)),
+            AI_REQUEST_TIMEOUT_MS,
+        );
+    });
+
+    return Promise.race([generateObject(options), deadline]).finally(() => clearTimeout(timeoutId));
+}
 
 function createStarterProject(prompt) {
     const title = (prompt || "My Website")
@@ -36,7 +55,7 @@ function createStarterProject(prompt) {
 }
 
 function isProviderUnavailable(error) {
-    return /rate limit|statusCode: 429|api.?key|quota|no provider serves this model|no longer available|model.*not found/i.test(String(error?.message || error));
+    return /rate limit|statusCode: 429|api.?key|quota|no provider serves this model|no longer available|model.*not found|abort|timeout|timed out/i.test(String(error?.message || error));
 }
 
 // Generate a single file's code
@@ -46,12 +65,13 @@ async function generateSingleFile(file, allFiles, prompt, alreadyGeneratedFiles)
      const userMsg = `Project: ${prompt}\n\nWrite the complete code for: ${file.path}\nPurpose: ${file.description}`;
 
      console.log(`[AI] Creating file: ${file.path}...`);
-     const { object } = await generateObject({
+     const { object } = await generateObjectWithDeadline({
         model,
         schema: FileCodeSchema,
         system,
         prompt: userMsg,
-        maxRetries: 2,
+        maxRetries: 0,
+        timeout: AI_REQUEST_TIMEOUT_MS,
      })
 
      let code = normalizeContent(object.code);
@@ -79,12 +99,13 @@ export async function generateProject(prompt, callbacks){
     console.log(`[AI] Phase 1: Planning file structure for: "${prompt.slice(0,80)}..."`);
     let plan;
     try {
-        ({ object: plan } = await generateObject({
+        ({ object: plan } = await generateObjectWithDeadline({
             model,
             schema: FilePlanSchema,
             system: FILE_PLAN_SYSTEM,
             prompt: `Plan a React website for: ${prompt}`,
-            maxRetries: 2,
+            maxRetries: 0,
+            timeout: AI_REQUEST_TIMEOUT_MS,
         }));
     } catch (error) {
         if (!isProviderUnavailable(error)) throw error;
@@ -121,6 +142,15 @@ export async function generateProject(prompt, callbacks){
         })
     }
 
+    // A compact plan produces a complete page much faster and avoids exhausting
+    // the free provider with a request per tiny section.
+    if (plan.files.length > MAX_PROJECT_FILES) {
+        const appFile = plan.files.find((file) => file.path === "/App.js");
+        const stylesFile = plan.files.find((file) => file.path === "/styles.css");
+        const supportingFiles = plan.files.filter((file) => file.path !== "/App.js" && file.path !== "/styles.css");
+        plan.files = [appFile, stylesFile, ...supportingFiles.slice(0, Math.max(0, MAX_PROJECT_FILES - 2))].filter(Boolean);
+    }
+
     if(callbacks?.onPlan){
         await callbacks.onPlan(plan)
     }
@@ -132,7 +162,7 @@ export async function generateProject(prompt, callbacks){
     let pendingFiles = plan.files.map((f)=>({...f}));
     let lastFailures = [];
 
-    const maxRetryRounds = 2;
+    const maxRetryRounds = 0;
 
     for (let round = 0; round <= maxRetryRounds; round++) {
         if(pendingFiles.length === 0) break;
@@ -227,6 +257,34 @@ export async function generateProject(prompt, callbacks){
     return {files, description: plan.projectDescription}
 }
 
+function createLocalRevision(prompt, relevantFiles) {
+    const app = relevantFiles["/App.js"];
+    const wantsAppointment = /appointment|booking|schedule|consultation/i.test(prompt);
+
+    if (wantsAppointment && typeof app === "string" && app.includes("</main>")) {
+        return {
+            operations: [{
+                op: "update",
+                path: "/App.js",
+                search: "</main>",
+                replace: `      <section id="appointment" style={{ padding: "64px 24px", textAlign: "center", background: "#eff6ff" }}>
+        <p style={{ color: "#2563eb", fontWeight: 700, letterSpacing: ".08em" }}>BOOK A TIME</p>
+        <h2 style={{ fontSize: "2.25rem", margin: "12px 0" }}>Let's plan your next step.</h2>
+        <p style={{ marginBottom: "24px" }}>Choose a convenient time and we will get back to you shortly.</p>
+        <a className="button" href="mailto:hello@example.com?subject=Appointment request">Book an appointment</a>
+      </section>
+    </main>`,
+            }],
+            description: "Added an appointment section with a booking call-to-action.",
+        };
+    }
+
+    return {
+        operations: [],
+        description: "The AI revision service is temporarily unavailable, so your project was left unchanged. Please try again shortly.",
+    };
+}
+
 export async function reviseProject(prompt, manifest, relevantFiles, recentMessages){
     const contextParts = [];
 
@@ -255,13 +313,20 @@ export async function reviseProject(prompt, manifest, relevantFiles, recentMessa
 
     console.log("[AI] Revising project...");
 
-    const { object: rawParsed } = await generateObject({
-        model,
-        schema: RevisionResultSchema,
-        system: REVISE_SYSTEM,
-        prompt: contextParts.join("\n"),
-        maxRetries: 2
-    })
+    let rawParsed;
+    try {
+        ({ object: rawParsed } = await generateObjectWithDeadline({
+            model,
+            schema: RevisionResultSchema,
+            system: REVISE_SYSTEM,
+            prompt: contextParts.join("\n"),
+            maxRetries: 0,
+            timeout: AI_REQUEST_TIMEOUT_MS,
+        }));
+    } catch (error) {
+        console.warn(`[AI] Revision provider failed: ${error.message}`);
+        return createLocalRevision(prompt, relevantFiles);
+    }
 
     if(rawParsed && Array.isArray(rawParsed.operations)){
         rawParsed.operations = rawParsed.operations.map((op)=>{

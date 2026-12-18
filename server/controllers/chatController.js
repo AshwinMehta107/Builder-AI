@@ -104,6 +104,12 @@ res.json({
 }catch (err){
        console.error(`[AI Revision Error] ${err.message}`);
        project.status = "completed";
+       project.error = err.message || "Failed to process revision request";
+       project.messages.push({
+           role: "assistant",
+           content: `Revision could not be completed: ${project.error}`,
+           timestamp: new Date(),
+       });
        await project.save();
        res.status(500).json({error:err.message || "Failed to process revision request"});
     }
