@@ -16,7 +16,17 @@ export default function PreviewPage() {
     if (id) loadProject(id);
   }, [id, loadProject]);
 
+  useEffect(() => {
+    if (!project || !["pending", "generating", "revising"].includes(project.status)) return;
+    const timer = window.setInterval(() => loadProject(id, true), 1500);
+    return () => window.clearInterval(timer);
+  }, [id, loadProject, project?.status]);
+
   if (loading || !project) return <Loading />;
+
+  if (["pending", "generating", "revising"].includes(project.status)) {
+    return <main className="grid h-screen place-items-center bg-zinc-950 text-zinc-200">Generating your website…</main>;
+  }
 
   return <FullPagePreview files={project.files} />;
 }

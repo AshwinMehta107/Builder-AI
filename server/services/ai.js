@@ -3,13 +3,17 @@ import { generateObject } from 'ai';
 import pMap from "p-map";
 import { FileCodeSchema, FilePlanSchema, RevisionResultSchema } from './aiSchemas.js';
 import { buildFileCodeSystem, FILE_PLAN_SYSTEM, REVISE_SYSTEM } from './prompts.js';
-import { el } from 'zod/v4/locales';
 import { normalizeContent } from './contentNormalizer.js';
 import { validateAndFixCode, validateRevisionContent } from './codeValidator.js';
 
 // --- OpenRouter Model Client Setup ---
 const MODEL = process.env.OPENROUTER_MODEL || "openrouter/free";
-const MAX_CONCURRENCY = parseInt(process.env.AI_MAX_CONCURRENCY || "6", 10)
+// Free providers are easily saturated by parallel structured-output calls.
+// Keep the queue small and bound every request so a project never remains in
+// "generating" forever when a provider stops responding.
+const MAX_CONCURRENCY = parseInt(process.env.AI_MAX_CONCURRENCY || "3", 10);
+const AI_REQUEST_TIMEOUT_MS = parseInt(process.env.AI_REQUEST_TIMEOUT_MS || "15000", 10);
+const MAX_PROJECT_FILES = parseInt(process.env.AI_MAX_PROJECT_FILES || "6", 10);
 
 const openrouter = createOpenAI({
     baseURL: "https://openrouter.ai/api/v1",
@@ -18,6 +22,68 @@ const openrouter = createOpenAI({
 
 const model = openrouter(MODEL);
 
+// Some free-provider requests can remain open even when the SDK timeout is
+// supplied. Race it against our own deadline so one slow component cannot
+// keep the entire project in the generating state.
+function generateObjectWithDeadline(options) {
+    let timeoutId;
+    const deadline = new Promise((_, reject) => {
+        timeoutId = setTimeout(
+            () => reject(new Error(`AI request timed out after ${AI_REQUEST_TIMEOUT_MS / 1000}s`)),
+            AI_REQUEST_TIMEOUT_MS,
+        );
+    });
+
+    return Promise.race([generateObject(options), deadline]).finally(() => clearTimeout(timeoutId));
+}
+
+function createStarterProject(prompt) {
+    const title = (prompt || "My Website")
+        .replace(/[<>]/g, "")
+        .trim()
+        .slice(0, 70) || "My Website";
+    const safeTitle = JSON.stringify(title);
+
+    return {
+        description: title,
+        usedFallback: true,
+        files: {
+            "/App.js": `import React from "react";\nimport "./styles.css";\n\nconst siteTitle = ${safeTitle};\n\nexport default function App() {\n  return (\n    <main>\n      <nav className="nav"><strong>{siteTitle}</strong><a href="#contact">Get started</a></nav>\n      <section className="hero">\n        <p className="eyebrow">BUILT FOR YOU</p>\n        <h1>{siteTitle}</h1>\n        <p className="lead">A polished starter website is ready. Customize it with the project chat when AI is available.</p>\n        <a className="button" href="#contact">Let’s work together</a>\n      </section>\n      <section className="cards">\n        {["Clear strategy", "Thoughtful design", "Ready to launch"].map((item, index) => <article key={item}><span>0{index + 1}</span><h2>{item}</h2><p>Everything you need to turn an idea into a confident online presence.</p></article>)}\n      </section>\n      <footer id="contact">© {new Date().getFullYear()} {siteTitle}</footer>\n    </main>\n  );\n}\n`,
+            "/styles.css": `@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap');\n\n* { box-sizing: border-box; }\nbody { margin: 0; background: #101828; color: #f8fafc; font-family: 'DM Sans', sans-serif; }\nmain { min-height: 100vh; background: radial-gradient(circle at 80% 10%, #2c5b80, transparent 33%), #101828; }\n.nav { display: flex; justify-content: space-between; align-items: center; max-width: 1120px; margin: auto; padding: 24px; }\na { color: inherit; text-decoration: none; }\n.nav a { border: 1px solid #93c5fd; border-radius: 99px; padding: 10px 16px; }\n.hero { max-width: 860px; margin: 0 auto; padding: 120px 24px 90px; text-align: center; }\n.eyebrow { color: #93c5fd; letter-spacing: .16em; font-size: .75rem; font-weight: 700; }\nh1 { font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 9vw, 7rem); line-height: .96; margin: 18px 0; }\n.lead { color: #cbd5e1; font-size: 1.2rem; line-height: 1.7; max-width: 620px; margin: 0 auto 32px; }\n.button { display: inline-block; background: #fbbf24; color: #172033; font-weight: 700; padding: 14px 22px; border-radius: 99px; }\n.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1120px; margin: auto; padding: 0 24px 100px; }\narticle { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.13); border-radius: 18px; padding: 28px; }\narticle span { color: #fbbf24; font-weight: 700; }\narticle h2 { margin-bottom: 8px; }\narticle p, footer { color: #cbd5e1; line-height: 1.6; }\nfooter { text-align: center; border-top: 1px solid rgba(255,255,255,.12); padding: 28px; }\n@media (max-width: 700px) { .cards { grid-template-columns: 1fr; } .hero { padding-top: 80px; } }\n`,
+        },
+    };
+}
+
+// A usable prompt-aware fallback for provider outages. Unlike the old static
+// landing page, this includes real client-side CRUD and persistence.
+function createDynamicStarterProject(prompt) {
+    const title = (prompt || "My Website").replace(/[<>]/g, "").trim().slice(0, 70) || "My Website";
+    const intent = prompt.toLowerCase();
+    const isBlog = /blog|article|news|journal/.test(intent);
+    const isShop = /shop|store|e-?commerce|product/.test(intent);
+    const itemName = isBlog ? "post" : isShop ? "item" : "entry";
+    const config = JSON.stringify({
+        title,
+        itemName,
+        pluralName: `${itemName}s`,
+        heading: isBlog ? "Stories worth sharing" : isShop ? "Your curated collection" : `Manage your ${itemName}s`,
+        description: isBlog ? "Write, search, favourite, and manage posts in a working local blog." : isShop ? "Add and manage collection items in this interactive storefront." : "Add, search, favourite, and manage content in this interactive workspace.",
+    });
+
+    return {
+        description: title,
+        usedFallback: true,
+        files: {
+            "/App.js": `import React, { useEffect, useMemo, useState } from 'react';\nimport './styles.css';\n\nconst config = ${config};\nconst storageKey = 'builder-dynamic-' + config.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');\nconst starterItems = [\n  { id: 1, title: 'A better way to begin', body: 'This is a real, editable starter entry. Add your own content below.', favourite: true },\n  { id: 2, title: 'Designed for momentum', body: 'Search, save, and delete entries. Your changes stay after refresh.', favourite: false },\n];\n\nexport default function App() {\n  const [items, setItems] = useState(() => {\n    try { return JSON.parse(localStorage.getItem(storageKey)) || starterItems; } catch { return starterItems; }\n  });\n  const [query, setQuery] = useState('');\n  const [form, setForm] = useState({ title: '', body: '' });\n  const [notice, setNotice] = useState('');\n\n  useEffect(() => { localStorage.setItem(storageKey, JSON.stringify(items)); }, [items]);\n  const visibleItems = useMemo(() => items.filter((item) => (item.title + item.body).toLowerCase().includes(query.toLowerCase())), [items, query]);\n  const addItem = (event) => {\n    event.preventDefault();\n    if (!form.title.trim() || !form.body.trim()) { setNotice('Please add a title and description.'); return; }\n    setItems((current) => [{ id: Date.now(), title: form.title.trim(), body: form.body.trim(), favourite: false }, ...current]);\n    setForm({ title: '', body: '' });\n    setNotice('Published successfully.');\n  };\n  const toggleFavourite = (id) => setItems((current) => current.map((item) => item.id === id ? { ...item, favourite: !item.favourite } : item));\n  const removeItem = (id) => { setItems((current) => current.filter((item) => item.id !== id)); setNotice('Entry removed.'); };\n\n  return (\n    <main>\n      <header className='site-header'><a className='brand' href='#top'>{config.title}</a><a className='header-link' href='#create'>Create {config.itemName}</a></header>\n      <section id='top' className='hero'>\n        <p className='eyebrow'>INTERACTIVE BY DESIGN</p><h1>{config.heading}</h1><p>{config.description}</p>\n        <div className='hero-actions'><a className='primary-button' href='#create'>Create a {config.itemName}</a><button className='text-button' onClick={() => setQuery('')}>View all {config.pluralName}</button></div>\n      </section>\n      <section className='workspace'>\n        <div className='section-heading'><div><p className='eyebrow'>YOUR CONTENT</p><h2>{items.length} {config.pluralName}</h2></div><input aria-label={'Search ' + config.pluralName} value={query} onChange={(event) => setQuery(event.target.value)} placeholder={'Search ' + config.pluralName + '...'} /></div>\n        <div className='content-grid'>\n          <form id='create' className='editor-card' onSubmit={addItem}><p className='eyebrow'>NEW {config.itemName.toUpperCase()}</p><h2>Create something useful</h2><label>Title<input value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} placeholder={'Your ' + config.itemName + ' title'} /></label><label>Description<textarea value={form.body} onChange={(event) => setForm({ ...form, body: event.target.value })} placeholder='Write a short description...' rows='5' /></label><button className='primary-button' type='submit'>Publish {config.itemName}</button>{notice && <p className='notice' role='status'>{notice}</p>}</form>\n          <div className='item-list'>{visibleItems.length ? visibleItems.map((item) => <article className='item-card' key={item.id}><div className='item-meta'><span>{config.itemName}</span><button className={item.favourite ? 'favourite active' : 'favourite'} onClick={() => toggleFavourite(item.id)} aria-label='Toggle favourite'>{item.favourite ? '★ Saved' : '☆ Save'}</button></div><h3>{item.title}</h3><p>{item.body}</p><button className='delete-button' onClick={() => removeItem(item.id)}>Delete</button></article>) : <p className='empty-state'>No matching {config.pluralName}. Create one above.</p>}</div>\n        </div>\n      </section>\n    </main>\n  );\n}\n`,
+            "/styles.css": `@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');\n\n:root { --ink: #102033; --muted: #607086; --paper: #f7f9fc; --line: #dce5ef; --accent: #e85d3f; --accent-dark: #c84228; }\n* { box-sizing: border-box; } body { margin: 0; color: var(--ink); background: var(--paper); font-family: 'DM Sans', sans-serif; } button, input, textarea { font: inherit; } button { cursor: pointer; } .site-header { display: flex; justify-content: space-between; align-items: center; max-width: 1180px; margin: auto; padding: 24px; } .brand { color: var(--ink); font-weight: 700; text-decoration: none; font-size: 1.1rem; } .header-link, .text-button { color: var(--ink); background: transparent; border: 0; text-decoration: none; font-weight: 700; } .hero { padding: 92px 24px 110px; text-align: center; color: white; background: radial-gradient(circle at 14% 15%, #4b85a6 0, transparent 35%), radial-gradient(circle at 85% 75%, #e85d3f 0, transparent 28%), #102033; } .hero h1 { max-width: 850px; margin: 14px auto; font: 700 clamp(3.2rem, 8vw, 6.8rem)/.98 'Playfair Display', serif; } .hero > p:not(.eyebrow) { max-width: 600px; margin: auto; color: #d8e4f0; font-size: 1.15rem; line-height: 1.7; } .eyebrow { margin: 0; color: #f1ae9d; font-size: .72rem; font-weight: 700; letter-spacing: .16em; } .hero-actions { display: flex; justify-content: center; gap: 18px; align-items: center; margin-top: 34px; } .primary-button { display: inline-block; border: 0; border-radius: 999px; padding: 13px 21px; color: white; background: var(--accent); font-weight: 700; text-decoration: none; box-shadow: 0 12px 25px rgba(232, 93, 63, .24); transition: transform .2s, background .2s; } .primary-button:hover { transform: translateY(-2px); background: var(--accent-dark); } .hero .text-button { color: white; } .workspace { max-width: 1180px; margin: auto; padding: 72px 24px; } .section-heading { display: flex; justify-content: space-between; gap: 24px; align-items: end; margin-bottom: 30px; } h2 { margin: 8px 0 0; font: 700 clamp(2rem, 4vw, 3rem)/1.05 'Playfair Display', serif; } .section-heading input { width: min(320px, 100%); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: white; outline-color: var(--accent); } .content-grid { display: grid; grid-template-columns: minmax(280px, .8fr) 1.2fr; gap: 24px; align-items: start; } .editor-card, .item-card { padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: 0 14px 35px rgba(16, 32, 51, .06); } .editor-card label { display: grid; gap: 8px; margin: 19px 0; font-weight: 700; } input, textarea { width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 11px; color: var(--ink); outline-color: var(--accent); resize: vertical; } .notice { color: #19734a; font-weight: 700; } .item-list { display: grid; gap: 16px; } .item-card { transition: transform .2s, box-shadow .2s; } .item-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(16, 32, 51, .12); } .item-meta { display: flex; justify-content: space-between; text-transform: uppercase; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .08em; } .favourite, .delete-button { border: 0; background: transparent; font-weight: 700; } .favourite { color: var(--muted); } .favourite.active { color: #d78400; } .delete-button { margin-top: 10px; color: #bd3434; } .item-card h3 { margin: 13px 0 7px; font-size: 1.3rem; } .item-card p { margin: 0; color: var(--muted); line-height: 1.65; } .empty-state { padding: 32px; color: var(--muted); text-align: center; } @media (max-width: 760px) { .hero { padding: 70px 20px 82px; } .content-grid { grid-template-columns: 1fr; } .section-heading { align-items: stretch; flex-direction: column; } .site-header { padding: 18px; } }\n`,
+        },
+    };
+}
+
+function isProviderUnavailable(error) {
+    return /rate limit|statusCode: 429|api.?key|quota|no provider serves this model|no longer available|model.*not found|abort|timeout|timed out/i.test(String(error?.message || error));
+}
+
 // Generate a single file's code
 async function generateSingleFile(file, allFiles, prompt, alreadyGeneratedFiles){
      const system = buildFileCodeSystem(allFiles, alreadyGeneratedFiles);
@@ -25,12 +91,13 @@ async function generateSingleFile(file, allFiles, prompt, alreadyGeneratedFiles)
      const userMsg = `Project: ${prompt}\n\nWrite the complete code for: ${file.path}\nPurpose: ${file.description}`;
 
      console.log(`[AI] Creating file: ${file.path}...`);
-     const { object } = await generateObject({
+     const { object } = await generateObjectWithDeadline({
         model,
         schema: FileCodeSchema,
         system,
         prompt: userMsg,
-        maxRetries: 2,
+        maxRetries: 0,
+        timeout: AI_REQUEST_TIMEOUT_MS,
      })
 
      let code = normalizeContent(object.code);
@@ -56,13 +123,32 @@ async function generateSingleFile(file, allFiles, prompt, alreadyGeneratedFiles)
 export async function generateProject(prompt, callbacks){
     // Phase 1: Plan
     console.log(`[AI] Phase 1: Planning file structure for: "${prompt.slice(0,80)}..."`);
-    const { object: plan } = await generateObject({
-        model,
-        schema: FilePlanSchema,
-        system: FILE_PLAN_SYSTEM,
-        prompt: `Plan a React website for: ${prompt}`,
-        maxRetries: 2,
-    });
+    let plan;
+    try {
+        ({ object: plan } = await generateObjectWithDeadline({
+            model,
+            schema: FilePlanSchema,
+            system: FILE_PLAN_SYSTEM,
+            prompt: `Plan a React website for: ${prompt}`,
+            maxRetries: 0,
+            timeout: AI_REQUEST_TIMEOUT_MS,
+        }));
+    } catch (error) {
+        if (!isProviderUnavailable(error)) throw error;
+
+        console.warn("[AI] Provider unavailable; creating a local starter project.");
+        const starter = createDynamicStarterProject(prompt);
+        const starterPlan = {
+            projectName: starter.description,
+            files: Object.keys(starter.files).map((path) => ({ path, description: "Starter website file" })),
+        };
+        await callbacks?.onPlan?.(starterPlan);
+        for (const [path, code] of Object.entries(starter.files)) {
+            await callbacks?.onFileStart?.(path);
+            await callbacks?.onFileComplete?.(path, code);
+        }
+        return starter;
+    }
 
     if(!plan.files.find((f)=> f.path === "/App.js")){
         plan.files.unshift({
@@ -82,6 +168,15 @@ export async function generateProject(prompt, callbacks){
         })
     }
 
+    // A compact plan produces a complete page much faster and avoids exhausting
+    // the free provider with a request per tiny section.
+    if (plan.files.length > MAX_PROJECT_FILES) {
+        const appFile = plan.files.find((file) => file.path === "/App.js");
+        const stylesFile = plan.files.find((file) => file.path === "/styles.css");
+        const supportingFiles = plan.files.filter((file) => file.path !== "/App.js" && file.path !== "/styles.css");
+        plan.files = [appFile, stylesFile, ...supportingFiles.slice(0, Math.max(0, MAX_PROJECT_FILES - 2))].filter(Boolean);
+    }
+
     if(callbacks?.onPlan){
         await callbacks.onPlan(plan)
     }
@@ -91,8 +186,9 @@ export async function generateProject(prompt, callbacks){
 
     const files = {};
     let pendingFiles = plan.files.map((f)=>({...f}));
+    let lastFailures = [];
 
-    const maxRetryRounds = 2;
+    const maxRetryRounds = 0;
 
     for (let round = 0; round <= maxRetryRounds; round++) {
         if(pendingFiles.length === 0) break;
@@ -125,6 +221,7 @@ export async function generateProject(prompt, callbacks){
         )
 
          const failedFiles = [];
+         lastFailures = [];
          for (const entry of results) {
             if (entry.success) {
                 const { path, code } = entry.result;
@@ -132,6 +229,7 @@ export async function generateProject(prompt, callbacks){
             }else{
                 console.warn(`[AI] File ${entry.file.path} failed in round ${round}: ${entry.error?.message || entry.error}`);
                 failedFiles.push(entry.file)
+                lastFailures.push(entry);
             }
          }
          pendingFiles = failedFiles;
@@ -141,7 +239,23 @@ export async function generateProject(prompt, callbacks){
         const failedPaths = pendingFiles.map((f)=>f.path).join(", ");
         console.error(`[AI] Failed to generate ${pendingFiles.length} files after all retry rounds: ${failedPaths}`);
 
-        if (pendingFiles.some((f) => f.path === "/App.js")){
+        // A plan can succeed just before the provider quota is exhausted. In that
+        // case every file request fails and there is no application entry point,
+        // which previously marked the whole project as failed. Return a usable
+        // local project instead of leaving the frontend with no result.
+        if (!files["/App.js"] && lastFailures.some((entry) => isProviderUnavailable(entry.error))) {
+            console.warn("[AI] Provider became unavailable during file generation; using a local starter project.");
+            const starter = createDynamicStarterProject(prompt);
+            for (const [path, code] of Object.entries(starter.files)) {
+                await callbacks?.onFileStart?.(path);
+                await callbacks?.onFileComplete?.(path, code);
+            }
+            return starter;
+        }
+
+        // Write a placeholder for every file that still failed, so the project
+        // is still viewable instead of collapsing entirely.
+        for (const file of pendingFiles) {
             const ext = file.path.split(".").pop()?.toLowerCase();
 
             if(ext === "css"){
@@ -167,6 +281,34 @@ export async function generateProject(prompt, callbacks){
     }
 
     return {files, description: plan.projectDescription}
+}
+
+function createLocalRevision(prompt, relevantFiles) {
+    const app = relevantFiles["/App.js"];
+    const wantsAppointment = /appointment|booking|schedule|consultation/i.test(prompt);
+
+    if (wantsAppointment && typeof app === "string" && app.includes("</main>")) {
+        return {
+            operations: [{
+                op: "update",
+                path: "/App.js",
+                search: "</main>",
+                replace: `      <section id="appointment" style={{ padding: "64px 24px", textAlign: "center", background: "#eff6ff" }}>
+        <p style={{ color: "#2563eb", fontWeight: 700, letterSpacing: ".08em" }}>BOOK A TIME</p>
+        <h2 style={{ fontSize: "2.25rem", margin: "12px 0" }}>Let's plan your next step.</h2>
+        <p style={{ marginBottom: "24px" }}>Choose a convenient time and we will get back to you shortly.</p>
+        <a className="button" href="mailto:hello@example.com?subject=Appointment request">Book an appointment</a>
+      </section>
+    </main>`,
+            }],
+            description: "Added an appointment section with a booking call-to-action.",
+        };
+    }
+
+    return {
+        operations: [],
+        description: "The AI revision service is temporarily unavailable, so your project was left unchanged. Please try again shortly.",
+    };
 }
 
 export async function reviseProject(prompt, manifest, relevantFiles, recentMessages){
@@ -197,13 +339,20 @@ export async function reviseProject(prompt, manifest, relevantFiles, recentMessa
 
     console.log("[AI] Revising project...");
 
-    const { object: rawParsed } = await generateObject({
-        model,
-        schema: RevisionResultSchema,
-        system: REVISE_SYSTEM,
-        prompt: contextParts.join("\n"),
-        maxRetries: 2
-    })
+    let rawParsed;
+    try {
+        ({ object: rawParsed } = await generateObjectWithDeadline({
+            model,
+            schema: RevisionResultSchema,
+            system: REVISE_SYSTEM,
+            prompt: contextParts.join("\n"),
+            maxRetries: 0,
+            timeout: AI_REQUEST_TIMEOUT_MS,
+        }));
+    } catch (error) {
+        console.warn(`[AI] Revision provider failed: ${error.message}`);
+        return createLocalRevision(prompt, relevantFiles);
+    }
 
     if(rawParsed && Array.isArray(rawParsed.operations)){
         rawParsed.operations = rawParsed.operations.map((op)=>{

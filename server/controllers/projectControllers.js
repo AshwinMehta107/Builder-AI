@@ -102,23 +102,20 @@ export async function createProject(req , res ){
         },
         onFileComplete: async(path, code)=>{
             console.log(`[Background AI] Finished file ${path} for project ${projectId}`);
-
-            const project = await Project.findById(projectId);
-
-            if(project){
-                project.files = project.files || {};
-                project.files[path] = {content:code , hash:hashContent(code) };
-                project.filesGenerated = [...(project.filesGenerated || []), path];
-                project.messages.push({
-                    role: "assistant",
-                    content : `Created file "${path}"`,
-                    timestamp:new Date(),
-               });
-
-               project.currentFile = null;
-               project.markModified("files");
-               await project.save();
-            }
+            // File generation is parallel.  Saving a stale document here caused
+            // concurrent callbacks to overwrite each other's files.  The complete
+            // file map is saved once below; progress updates are atomic.
+            await Project.findByIdAndUpdate(projectId, {
+                $set: { currentFile: null },
+                $addToSet: { filesGenerated: path },
+                $push: {
+                    messages: {
+                        role: "assistant",
+                        content: `Created file "${path}"`,
+                        timestamp: new Date(),
+                    },
+                },
+            });
         }
     })
 
@@ -126,6 +123,18 @@ export async function createProject(req , res ){
 
     const project = await Project.findById(projectId);
     if(project){
+        const generatedFiles = Object.fromEntries(
+            Object.entries(result.files).map(([path, content]) => [
+                path,
+                { content, hash: hashContent(content) },
+            ]),
+        );
+
+        // Persist the result returned by the generator, including fallback files.
+        // This is deliberately one write so parallel file callbacks cannot lose data.
+        project.files = generatedFiles;
+        project.filesGenerated = Object.keys(generatedFiles);
+        project.currentFile = null;
         project.status = "completed";
         project.version = 1;
         if(result.description){
@@ -328,9 +337,8 @@ if(!project.published){
     return;
 }
 
-const fileObj = {};
+const filesObj = {};
 for (const [path,entry] of Object.entries(project.files || {})){
-   
         filesObj[path] = entry.content;
     }
     

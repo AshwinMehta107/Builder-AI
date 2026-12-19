@@ -1,0 +1,584 @@
+[AI] File /components/Header.js failed in round 0: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] File /components/Testimonials.js failed in round 0: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] File /components/CTA.js failed in round 0: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] File /components/Footer.js failed in round 0: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] File /components/Header.js failed in round 1: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] File /components/Testimonials.js failed in round 1: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] File /components/CTA.js failed in round 1: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] File /components/Footer.js failed in round 1: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] File /components/Header.js failed in round 2: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] File /components/Testimonials.js failed in round 2: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] File /components/CTA.js failed in round 2: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] File /components/Footer.js failed in round 2: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] Failed to generate 4 files after all retry rounds: /components/Header.js, /components/Testimonials.js, /components/CTA.js, /components/Footer.js
+[Background AI] Fatal generation error for project 6aacfbf0914b37e6057fdea2: RetryError [AI_RetryError]: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+    at createRetryError (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:2868:54)
+    at retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3836:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+    at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+    at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+  cause: undefined,
+  reason: 'maxRetriesExceeded',
+  errors: [
+    APICallError [AI_APICallError]: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+        at file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3973:14
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async postToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3605:28)
+        at async postJsonToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3546:7)
+        at async _OpenAIResponsesLanguageModel.doGenerate (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/openai/dist/index.js:7392:9)
+        at async retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3824:12)
+        at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+        at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+        at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+      cause: undefined,
+      url: 'https://openrouter.ai/api/v1/responses',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1789776000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3JSQSk3A7F7z8xOigrTvwVfBdJd"}',
+      isRetryable: true,
+      data: [Object],
+      [Symbol(vercel.ai.error)]: true,
+      [Symbol(vercel.ai.error.AI_APICallError)]: true
+    },
+    APICallError [AI_APICallError]: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+        at file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3973:14
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async postToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3605:28)
+        at async postJsonToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3546:7)
+        at async _OpenAIResponsesLanguageModel.doGenerate (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/openai/dist/index.js:7392:9)
+        at async retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3824:12)
+        at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+        at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+        at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+      cause: undefined,
+      url: 'https://openrouter.ai/api/v1/responses',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1789776000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3JSQSk3A7F7z8xOigrTvwVfBdJd"}',
+      isRetryable: true,
+      data: [Object],
+      [Symbol(vercel.ai.error)]: true,
+      [Symbol(vercel.ai.error.AI_APICallError)]: true
+    },
+    APICallError [AI_APICallError]: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+        at file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3973:14
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async postToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3605:28)
+        at async postJsonToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3546:7)
+        at async _OpenAIResponsesLanguageModel.doGenerate (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/openai/dist/index.js:7392:9)
+        at async retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3824:12)
+        at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+        at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+        at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+      cause: undefined,
+      url: 'https://openrouter.ai/api/v1/responses',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1789776000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3JSQSk3A7F7z8xOigrTvwVfBdJd"}',
+      isRetryable: true,
+      data: [Object],
+      [Symbol(vercel.ai.error)]: true,
+      [Symbol(vercel.ai.error.AI_APICallError)]: true
+    }
+  ],
+  lastError: APICallError [AI_APICallError]: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+      at file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3973:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async postToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3605:28)
+      at async postJsonToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3546:7)
+      at async _OpenAIResponsesLanguageModel.doGenerate (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/openai/dist/index.js:7392:9)
+      at async retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3824:12)
+      at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+      at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+      at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+    cause: undefined,
+    url: 'https://openrouter.ai/api/v1/responses',
+    requestBodyValues: {
+      model: 'cohere/north-mini-code:free',
+      input: [Array],
+      temperature: undefined,
+      top_p: undefined,
+      max_output_tokens: undefined,
+      text: [Object],
+      conversation: undefined,
+      max_tool_calls: undefined,
+      metadata: undefined,
+      parallel_tool_calls: undefined,
+      previous_response_id: undefined,
+      store: undefined,
+      user: undefined,
+      instructions: undefined,
+      service_tier: undefined,
+      include: undefined,
+      prompt_cache_key: undefined,
+      prompt_cache_options: undefined,
+      prompt_cache_retention: undefined,
+      safety_identifier: undefined,
+      top_logprobs: undefined,
+      truncation: undefined,
+      tools: undefined,
+      tool_choice: undefined
+    },
+    statusCode: 429,
+    responseHeaders: {
+      'access-control-allow-origin': '*',
+      'access-control-expose-headers': 'X-Generation-Id,X-Provider-Name,request-id,cf-ray',
+      'cf-ray': 'a3cf20cfba118c3a-BOM',
+      connection: 'keep-alive',
+      'content-type': 'application/json',
+      date: 'Fri, 18 Sep 2026 08:54:49 GMT',
+      'permissions-policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")',
+      'referrer-policy': 'no-referrer, strict-origin-when-cross-origin',
+      server: 'cloudflare',
+      'set-cookie': '__cf_bm=N6AWX9zCCBTKkawxBxicv1EQzdXgv85rFmVWdiYPNv8-1789721689.5565426-1.0.1.1-9eELl_Safqeh6kdVaPy6zDZig4k_.FV1vtx9YGpk8r1diGLQLl8pspkytzY9yBs58QB5Ce6ga4WYL1HUqRrQrTlFqnN5CXinD.ypEla0J9wnv9LJ1hAvxvGpMSUcLMh8; HttpOnly; SameSite=None; Secure; Path=/; Domain=openrouter.ai; Expires=Fri, 18 Sep 2026 09:24:49 GMT',
+      'transfer-encoding': 'chunked',
+      'x-content-type-options': 'nosniff',
+      'x-generation-id': 'gen-1789721689-JQ8VvyCDeWgFpHWWTRJ6',
+      'x-ratelimit-limit': '50',
+      'x-ratelimit-remaining': '0',
+      'x-ratelimit-reset': '1789776000000'
+    },
+    responseBody: '{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1789776000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3JSQSk3A7F7z8xOigrTvwVfBdJd"}',
+    isRetryable: true,
+    data: { error: [Object] },
+    [Symbol(vercel.ai.error)]: true,
+    [Symbol(vercel.ai.error.AI_APICallError)]: true
+  },
+  [Symbol(vercel.ai.error)]: true,
+  [Symbol(vercel.ai.error.AI_RetryError)]: true
+}
+[AI] File /components/Footer.js failed in round 0: No object generated: could not parse the response.
+[AI] File /components/Footer.js failed in round 1: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] File /components/Footer.js failed in round 2: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] Failed to generate 1 files after all retry rounds: /components/Footer.js
+[AI] File /styles.css failed in round 0: No object generated: could not parse the response.
+[AI] File /components/Footer.js failed in round 0: No object generated: could not parse the response.
+[AI] File /styles.css failed in round 1: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] File /components/Footer.js failed in round 1: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] File /styles.css failed in round 2: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] File /components/Footer.js failed in round 2: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+[AI] Failed to generate 2 files after all retry rounds: /styles.css, /components/Footer.js
+[Background AI] Fatal generation error for project 6aacfd15914b37e6057fdea3: RetryError [AI_RetryError]: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+    at createRetryError (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:2868:54)
+    at retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3836:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+    at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+    at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+  cause: undefined,
+  reason: 'maxRetriesExceeded',
+  errors: [
+    APICallError [AI_APICallError]: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+        at file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3973:14
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async postToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3605:28)
+        at async postJsonToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3546:7)
+        at async _OpenAIResponsesLanguageModel.doGenerate (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/openai/dist/index.js:7392:9)
+        at async retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3824:12)
+        at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+        at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+        at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+      cause: undefined,
+      url: 'https://openrouter.ai/api/v1/responses',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1789776000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3JSQSk3A7F7z8xOigrTvwVfBdJd"}',
+      isRetryable: true,
+      data: [Object],
+      [Symbol(vercel.ai.error)]: true,
+      [Symbol(vercel.ai.error.AI_APICallError)]: true
+    },
+    APICallError [AI_APICallError]: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+        at file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3973:14
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async postToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3605:28)
+        at async postJsonToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3546:7)
+        at async _OpenAIResponsesLanguageModel.doGenerate (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/openai/dist/index.js:7392:9)
+        at async retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3824:12)
+        at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+        at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+        at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+      cause: undefined,
+      url: 'https://openrouter.ai/api/v1/responses',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1789776000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3JSQSk3A7F7z8xOigrTvwVfBdJd"}',
+      isRetryable: true,
+      data: [Object],
+      [Symbol(vercel.ai.error)]: true,
+      [Symbol(vercel.ai.error.AI_APICallError)]: true
+    },
+    APICallError [AI_APICallError]: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+        at file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3973:14
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async postToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3605:28)
+        at async postJsonToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3546:7)
+        at async _OpenAIResponsesLanguageModel.doGenerate (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/openai/dist/index.js:7392:9)
+        at async retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3824:12)
+        at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+        at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+        at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+      cause: undefined,
+      url: 'https://openrouter.ai/api/v1/responses',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1789776000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3JSQSk3A7F7z8xOigrTvwVfBdJd"}',
+      isRetryable: true,
+      data: [Object],
+      [Symbol(vercel.ai.error)]: true,
+      [Symbol(vercel.ai.error.AI_APICallError)]: true
+    }
+  ],
+  lastError: APICallError [AI_APICallError]: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+      at file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3973:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async postToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3605:28)
+      at async postJsonToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3546:7)
+      at async _OpenAIResponsesLanguageModel.doGenerate (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/openai/dist/index.js:7392:9)
+      at async retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3824:12)
+      at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+      at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+      at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+    cause: undefined,
+    url: 'https://openrouter.ai/api/v1/responses',
+    requestBodyValues: {
+      model: 'cohere/north-mini-code:free',
+      input: [Array],
+      temperature: undefined,
+      top_p: undefined,
+      max_output_tokens: undefined,
+      text: [Object],
+      conversation: undefined,
+      max_tool_calls: undefined,
+      metadata: undefined,
+      parallel_tool_calls: undefined,
+      previous_response_id: undefined,
+      store: undefined,
+      user: undefined,
+      instructions: undefined,
+      service_tier: undefined,
+      include: undefined,
+      prompt_cache_key: undefined,
+      prompt_cache_options: undefined,
+      prompt_cache_retention: undefined,
+      safety_identifier: undefined,
+      top_logprobs: undefined,
+      truncation: undefined,
+      tools: undefined,
+      tool_choice: undefined
+    },
+    statusCode: 429,
+    responseHeaders: {
+      'access-control-allow-origin': '*',
+      'access-control-expose-headers': 'X-Generation-Id,X-Provider-Name,request-id,cf-ray',
+      'cf-ray': 'a3cf27f3da07a55b-BOM',
+      connection: 'keep-alive',
+      'content-type': 'application/json',
+      date: 'Fri, 18 Sep 2026 08:59:42 GMT',
+      'permissions-policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")',
+      'referrer-policy': 'no-referrer, strict-origin-when-cross-origin',
+      server: 'cloudflare',
+      'set-cookie': '__cf_bm=7o3_.3renHdaN4vBzGyXk_trvr9C_AwbK3ChvCXiQwo-1789721982.0584786-1.0.1.1-Z9A_2Hhj9F8cgHdZU_oDZZkeXDKGKwkG5_0HKEXDqI.BfpGvV9oaRf9yZposMVAkFWNy6dH5cJuOFThXtPb12cgKPJzV90UIwnOBN9IEtMkmp_YTBS07.NVVxKKa2Tzl; HttpOnly; SameSite=None; Secure; Path=/; Domain=openrouter.ai; Expires=Fri, 18 Sep 2026 09:29:42 GMT',
+      'transfer-encoding': 'chunked',
+      'x-content-type-options': 'nosniff',
+      'x-generation-id': 'gen-1789721982-nBiQLnZTlfyPOVFny7zN',
+      'x-ratelimit-limit': '50',
+      'x-ratelimit-remaining': '0',
+      'x-ratelimit-reset': '1789776000000'
+    },
+    responseBody: '{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1789776000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3JSQSk3A7F7z8xOigrTvwVfBdJd"}',
+    isRetryable: true,
+    data: { error: [Object] },
+    [Symbol(vercel.ai.error)]: true,
+    [Symbol(vercel.ai.error.AI_APICallError)]: true
+  },
+  [Symbol(vercel.ai.error)]: true,
+  [Symbol(vercel.ai.error.AI_RetryError)]: true
+}
+[Background AI] Fatal generation error for project 6aacfdd1914b37e6057fdea4: RetryError [AI_RetryError]: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+    at createRetryError (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:2868:54)
+    at retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3836:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+    at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+    at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+  cause: undefined,
+  reason: 'maxRetriesExceeded',
+  errors: [
+    APICallError [AI_APICallError]: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+        at file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3973:14
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async postToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3605:28)
+        at async postJsonToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3546:7)
+        at async _OpenAIResponsesLanguageModel.doGenerate (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/openai/dist/index.js:7392:9)
+        at async retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3824:12)
+        at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+        at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+        at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+      cause: undefined,
+      url: 'https://openrouter.ai/api/v1/responses',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1789776000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3JSQSk3A7F7z8xOigrTvwVfBdJd"}',
+      isRetryable: true,
+      data: [Object],
+      [Symbol(vercel.ai.error)]: true,
+      [Symbol(vercel.ai.error.AI_APICallError)]: true
+    },
+    APICallError [AI_APICallError]: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+        at file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3973:14
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async postToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3605:28)
+        at async postJsonToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3546:7)
+        at async _OpenAIResponsesLanguageModel.doGenerate (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/openai/dist/index.js:7392:9)
+        at async retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3824:12)
+        at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+        at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+        at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+      cause: undefined,
+      url: 'https://openrouter.ai/api/v1/responses',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1789776000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3JSQSk3A7F7z8xOigrTvwVfBdJd"}',
+      isRetryable: true,
+      data: [Object],
+      [Symbol(vercel.ai.error)]: true,
+      [Symbol(vercel.ai.error.AI_APICallError)]: true
+    },
+    APICallError [AI_APICallError]: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+        at file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3973:14
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async postToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3605:28)
+        at async postJsonToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3546:7)
+        at async _OpenAIResponsesLanguageModel.doGenerate (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/openai/dist/index.js:7392:9)
+        at async retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3824:12)
+        at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+        at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+        at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+      cause: undefined,
+      url: 'https://openrouter.ai/api/v1/responses',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1789776000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3JSQSk3A7F7z8xOigrTvwVfBdJd"}',
+      isRetryable: true,
+      data: [Object],
+      [Symbol(vercel.ai.error)]: true,
+      [Symbol(vercel.ai.error.AI_APICallError)]: true
+    }
+  ],
+  lastError: APICallError [AI_APICallError]: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+      at file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3973:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async postToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3605:28)
+      at async postJsonToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3546:7)
+      at async _OpenAIResponsesLanguageModel.doGenerate (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/openai/dist/index.js:7392:9)
+      at async retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3824:12)
+      at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+      at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+      at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+    cause: undefined,
+    url: 'https://openrouter.ai/api/v1/responses',
+    requestBodyValues: {
+      model: 'cohere/north-mini-code:free',
+      input: [Array],
+      temperature: undefined,
+      top_p: undefined,
+      max_output_tokens: undefined,
+      text: [Object],
+      conversation: undefined,
+      max_tool_calls: undefined,
+      metadata: undefined,
+      parallel_tool_calls: undefined,
+      previous_response_id: undefined,
+      store: undefined,
+      user: undefined,
+      instructions: undefined,
+      service_tier: undefined,
+      include: undefined,
+      prompt_cache_key: undefined,
+      prompt_cache_options: undefined,
+      prompt_cache_retention: undefined,
+      safety_identifier: undefined,
+      top_logprobs: undefined,
+      truncation: undefined,
+      tools: undefined,
+      tool_choice: undefined
+    },
+    statusCode: 429,
+    responseHeaders: {
+      'access-control-allow-origin': '*',
+      'access-control-expose-headers': 'X-Generation-Id,X-Provider-Name,request-id,cf-ray',
+      'cf-ray': 'a3cf2c89ba5e5644-BOM',
+      connection: 'keep-alive',
+      'content-type': 'application/json',
+      date: 'Fri, 18 Sep 2026 09:02:49 GMT',
+      'permissions-policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")',
+      'referrer-policy': 'no-referrer, strict-origin-when-cross-origin',
+      server: 'cloudflare',
+      'set-cookie': '__cf_bm=2z7ZQcV_.ft0Z1acluZLuTElwuFCUtP5LUAWs.iVuOU-1789722169.87774-1.0.1.1-8DEGaun5vOzvUBQ0Gf_SUHuFgYUDswfGN0.9cvXogQSAJmTwiMobB.t68fZqHB9r4xrs.h_WZFHGfS_PPAzGHjHQEHSoHS8W3_NaH0uneCDDwhRomC70nkP4zKbqA.pE; HttpOnly; SameSite=None; Secure; Path=/; Domain=openrouter.ai; Expires=Fri, 18 Sep 2026 09:32:49 GMT',
+      'transfer-encoding': 'chunked',
+      'x-content-type-options': 'nosniff',
+      'x-generation-id': 'gen-1789722169-QdZ1OulrM3NfwmqlRxlJ',
+      'x-ratelimit-limit': '50',
+      'x-ratelimit-remaining': '0',
+      'x-ratelimit-reset': '1789776000000'
+    },
+    responseBody: '{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1789776000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3JSQSk3A7F7z8xOigrTvwVfBdJd"}',
+    isRetryable: true,
+    data: { error: [Object] },
+    [Symbol(vercel.ai.error)]: true,
+    [Symbol(vercel.ai.error.AI_APICallError)]: true
+  },
+  [Symbol(vercel.ai.error)]: true,
+  [Symbol(vercel.ai.error.AI_RetryError)]: true
+}
+[Background AI] Fatal generation error for project 6aacfde5914b37e6057fdea5: RetryError [AI_RetryError]: Failed after 3 attempts. Last error: AI_APICallError: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+    at createRetryError (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:2868:54)
+    at retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3836:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+    at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+    at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+  cause: undefined,
+  reason: 'maxRetriesExceeded',
+  errors: [
+    APICallError [AI_APICallError]: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+        at file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3973:14
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async postToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3605:28)
+        at async postJsonToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3546:7)
+        at async _OpenAIResponsesLanguageModel.doGenerate (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/openai/dist/index.js:7392:9)
+        at async retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3824:12)
+        at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+        at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+        at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+      cause: undefined,
+      url: 'https://openrouter.ai/api/v1/responses',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1789776000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3JSQSk3A7F7z8xOigrTvwVfBdJd"}',
+      isRetryable: true,
+      data: [Object],
+      [Symbol(vercel.ai.error)]: true,
+      [Symbol(vercel.ai.error.AI_APICallError)]: true
+    },
+    APICallError [AI_APICallError]: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+        at file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3973:14
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async postToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3605:28)
+        at async postJsonToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3546:7)
+        at async _OpenAIResponsesLanguageModel.doGenerate (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/openai/dist/index.js:7392:9)
+        at async retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3824:12)
+        at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+        at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+        at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+      cause: undefined,
+      url: 'https://openrouter.ai/api/v1/responses',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1789776000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3JSQSk3A7F7z8xOigrTvwVfBdJd"}',
+      isRetryable: true,
+      data: [Object],
+      [Symbol(vercel.ai.error)]: true,
+      [Symbol(vercel.ai.error.AI_APICallError)]: true
+    },
+    APICallError [AI_APICallError]: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+        at file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3973:14
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async postToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3605:28)
+        at async postJsonToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3546:7)
+        at async _OpenAIResponsesLanguageModel.doGenerate (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/openai/dist/index.js:7392:9)
+        at async retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3824:12)
+        at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+        at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+        at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+      cause: undefined,
+      url: 'https://openrouter.ai/api/v1/responses',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1789776000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3JSQSk3A7F7z8xOigrTvwVfBdJd"}',
+      isRetryable: true,
+      data: [Object],
+      [Symbol(vercel.ai.error)]: true,
+      [Symbol(vercel.ai.error.AI_APICallError)]: true
+    }
+  ],
+  lastError: APICallError [AI_APICallError]: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day
+      at file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3973:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async postToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3605:28)
+      at async postJsonToApi (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3546:7)
+      at async _OpenAIResponsesLanguageModel.doGenerate (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/openai/dist/index.js:7392:9)
+      at async retryWithExponentialBackoffInternal (file:///B:/Builder%20AI/server/node_modules/@ai-sdk/provider-utils/dist/index.js:3824:12)
+      at async generateObject (file:///B:/Builder%20AI/server/node_modules/ai/dist/index.js:15144:28)
+      at async generateProject (file:///B:/Builder%20AI/server/services/ai.js:59:30)
+      at async runBackgroundGeneration (file:///B:/Builder%20AI/server/controllers/projectControllers.js:77:20) {
+    cause: undefined,
+    url: 'https://openrouter.ai/api/v1/responses',
+    requestBodyValues: {
+      model: 'cohere/north-mini-code:free',
+      input: [Array],
+      temperature: undefined,
+      top_p: undefined,
+      max_output_tokens: undefined,
+      text: [Object],
+      conversation: undefined,
+      max_tool_calls: undefined,
+      metadata: undefined,
+      parallel_tool_calls: undefined,
+      previous_response_id: undefined,
+      store: undefined,
+      user: undefined,
+      instructions: undefined,
+      service_tier: undefined,
+      include: undefined,
+      prompt_cache_key: undefined,
+      prompt_cache_options: undefined,
+      prompt_cache_retention: undefined,
+      safety_identifier: undefined,
+      top_logprobs: undefined,
+      truncation: undefined,
+      tools: undefined,
+      tool_choice: undefined
+    },
+    statusCode: 429,
+    responseHeaders: {
+      'access-control-allow-origin': '*',
+      'access-control-expose-headers': 'X-Generation-Id,X-Provider-Name,request-id,cf-ray',
+      'cf-ray': 'a3cf2d069e4841a5-BOM',
+      connection: 'keep-alive',
+      'content-type': 'application/json',
+      date: 'Fri, 18 Sep 2026 09:03:09 GMT',
+      'permissions-policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")',
+      'referrer-policy': 'no-referrer, strict-origin-when-cross-origin',
+      server: 'cloudflare',
+      'set-cookie': '__cf_bm=QGyrnxZwFYr3cZgy0VtmdJ9fG1b94GEKAziHYCx5YOM-1789722189.8588233-1.0.1.1-3DSyjxsqow2CQJgTbnRaO5E8iwH5zzLSqOVvCD5WEmv9L7svoShVuZHnwnI_AChyZUw8dn35YeRjEN7diurc3f0K2_CBbwy7QDxWYMMtKeslwzgbzdfyAU8DEUdgm50L; HttpOnly; SameSite=None; Secure; Path=/; Domain=openrouter.ai; Expires=Fri, 18 Sep 2026 09:33:09 GMT',
+      'transfer-encoding': 'chunked',
+      'x-content-type-options': 'nosniff',
+      'x-generation-id': 'gen-1789722189-7VSbBHaD5xP0zX1bao0O',
+      'x-ratelimit-limit': '50',
+      'x-ratelimit-remaining': '0',
+      'x-ratelimit-reset': '1789776000000'
+    },
+    responseBody: '{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1789776000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3JSQSk3A7F7z8xOigrTvwVfBdJd"}',
+    isRetryable: true,
+    data: { error: [Object] },
+    [Symbol(vercel.ai.error)]: true,
+    [Symbol(vercel.ai.error.AI_APICallError)]: true
+  },
+  [Symbol(vercel.ai.error)]: true,
+  [Symbol(vercel.ai.error.AI_RetryError)]: true
+}

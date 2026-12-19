@@ -70,7 +70,11 @@ export function AppContextProvider({ children }) {
       try {
         const { data } = await api.get(`/api/projects/${id}`);
         setActiveProject(data);
-        setActiveFile(Object.keys(data.files || {})[0] || "/App.js");
+        setActiveFile((currentFile) =>
+          data.files?.[currentFile]
+            ? currentFile
+            : Object.keys(data.files || {})[0] || "/App.js",
+        );
         return data;
       } catch {
         if (!silent) {

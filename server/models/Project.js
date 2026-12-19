@@ -3,7 +3,7 @@ import mongoose, { Schema } from "mongoose";
 const MessageSchema = new Schema({
   role:{type: String, enum:["user","assistant"], required:true},
   content:{type:String, required:true},
-  timestsmp:{type:Date, default:Date.now},
+  timestamp:{type:Date, default:Date.now},
 },{_id:false})
 
 

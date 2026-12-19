@@ -27,7 +27,7 @@ projectRouter.put("/:id/files",updateProjectFiles)
 projectRouter.post("/:id/publish",publishProjectFiles)
 
 //Chat 
-projectRouter.post("/chat",chat)
+projectRouter.post("/:id/chat",chat)
 
 export default projectRouter;
 
