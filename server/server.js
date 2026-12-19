@@ -31,10 +31,17 @@ await Project.updateMany(
 // any empty entries. A raw process.env.ORIGINS.split(",") leaves spaces and
 // slashes on each origin, so no request ever matches and CORS silently blocks
 // the response (the browser then surfaces it as a bare "Network Error").
-const allowedOrigins = (process.env.ORIGINS || "")
-    .split(",")
-    .map((origin) => origin.trim().replace(/\/+$/, ""))
-    .filter(Boolean);
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://builder-ai-frontend-sooty.vercel.app",
+  ...(process.env.ORIGINS || "").split(","),
+]
+  .map((origin) => origin.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
+console.log("Allowed Origins:", allowedOrigins);
+
+
 
 app.use(
     cors({
