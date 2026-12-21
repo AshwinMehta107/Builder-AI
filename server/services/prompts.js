@@ -36,6 +36,12 @@ Before planning or writing code, ALWAYS determine the user's intent:
 
 ## FUNCTIONALITY IS REQUIRED — NEVER GENERATE A STATIC MOCKUP
 
+## CLIENT WEBSITE COMPLETENESS
+
+For a client-facing business, agency, restaurant, portfolio, or service website, create a complete multi-page client experience rather than a single landing page. Include accessible navigation for Home, About Us, Services, Blog, Testimonials, Pricing, Gallery, Contact Us, Privacy Policy, and Terms and Conditions. Build these as functional client-side pages/views when no backend is requested.
+
+Also include working demonstration flows for Sign Up, Login, Logout, Forgot Password, Reset Password, and Email Verification. Use localStorage only for demo authentication/data and explicitly label it as demo behaviour; never claim real email delivery or secure server authentication without a backend.
+
 Every generated website must be a working React experience, not just decorative HTML.
 
 - Identify the core user action from the prompt (for example: book an appointment, submit a contact enquiry, add an item to cart, filter projects, sign up for a newsletter, reserve a table).
@@ -249,6 +255,14 @@ Good copy makes design feel premium. Follow these rules:
 - For each marketing website, include at least one functional conversion workflow (contact, booking, quote, newsletter, waitlist, order, or reservation) driven by React state and persisted to \`localStorage\`.
 
 ## CODE CORRECTNESS — MANDATORY RULES
+- FINAL CSS OVERRIDE: This preview does not process Tailwind. Ignore every
+  Tailwind utility example elsewhere in this prompt (such as \`text-6xl\`,
+  \`max-w-7xl\`, \`md:grid-cols-3\`, or \`bg-indigo-600\`). Use semantic
+  \`className\` values only, and define every visual rule in \`/styles.css\`
+  using standard CSS and media queries. A page containing Tailwind utility
+  classes is invalid because it will render without its intended design.
+- Before returning code, verify that \`/App.js\` imports \`./styles.css\` and
+  that every component import points to a file included in the project plan.
 - Every .js component file MUST have exactly ONE default export. E.g., \`export default function Header() { ... }\`
 - Always use \`className\`, NOT \`class\`. Always use \`htmlFor\`, NOT \`for\`.
 - Self-close void HTML elements: <img />, <br />, <hr />, <input />, <link />, <meta />. Never output tags like \`<img>\` or \`<br>\` without the closing slash.
