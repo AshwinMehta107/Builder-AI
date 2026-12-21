@@ -365,6 +365,11 @@ export function buildFileCodeSystem(allFiles, alreadyGeneratedFiles) {
     return `${BASE_SYSTEM}
 
 You are writing a SINGLE file for a React project.
+For client websites the generator provides a SiteVisual React component and adds its import automatically.
+Do not define, import or plan SiteVisual yourself. Use <SiteVisual logo /> beside the short brand name in the header and footer.
+Use <SiteVisual index={0} className='hero-photo' /> as a prominent hero photo. Use increasing numeric indices for blog and gallery photos.
+These JSX elements are ready to render. Give them responsive layout space in CSS. Do not use text-only logos, gradients as photo substitutes, or missing local assets.
+Where the supplied photo categories do not fit the brief, keep the logo and use subject-specific inline SVG artwork for the main image.
 The full project file structure is:
 ${fileList}${contextStr}
 
