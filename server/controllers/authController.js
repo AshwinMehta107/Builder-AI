@@ -5,14 +5,21 @@ const JWT_SECRET = process.env.JWT_SECRET || "fallback_secret"
 
 // Helper to set cookies 
 
+const cookieOptions = {
+    httpOnly: true,
+    // The Vercel frontend and its API host are different sites in production.
+    // A Lax cookie is not sent with axios cross-site API calls, which makes a
+    // user look logged out when creating or loading projects.
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    path: "/",
+};
+
 const setSessionCookie = (res, payload) => {
     const token = jwt.sign(payload,JWT_SECRET,{expiresIn:"30d"})
     res.cookie("token",token,{
-        httpOnly: true,
-        secure:process.env.NODE_ENV === "production",
-        sameSite:"lax",
+        ...cookieOptions,
         maxAge:30*24*60*1000,// 30 days
-        path:"/",
     })
 }
 
@@ -84,11 +91,8 @@ export async function  login(req,res){
 
 export async function  logout(_req,res){
    res.cookie("token", "",{
-    httpOnly : true,
-    secure:process.env.NODE_ENV === "production",
-    sameSite : "lax",
+    ...cookieOptions,
     maxAge : 0,
-    path:"/",
 })
 res.json({success:true})
 }

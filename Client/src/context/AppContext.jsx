@@ -94,8 +94,14 @@ export function AppContextProvider({ children }) {
         const { data } = await api.post("/api/projects", { prompt });
         setProjects((current) => [data, ...current]);
         navigate(`/builder/${data._id}`);
-      } catch {
-        toast.error("Could not create project");
+      } catch (error) {
+        // Surface the server response so a deployment/configuration problem is
+        // actionable instead of appearing as a generic creation failure.
+        toast.error(
+          error.response?.data?.error ||
+            error.message ||
+            "Could not create project",
+        );
       } finally {
         setGeneratingProject(false);
       }
